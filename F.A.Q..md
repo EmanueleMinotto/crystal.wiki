@@ -3,7 +3,7 @@ The only two things you need to obtain these services is an autoloader and a con
 
 For example: if you need a template engine, [Twig](http://twig.sensiolabs.org/) (that's my favourite) you have to download it, using [Composer](https://getcomposer.org/) or the default [[Autoloader]] and start using it:
 
-´´´php
+```php
 <?php
 
 $mf('twig', function () {
@@ -22,7 +22,7 @@ $mf('/', function () use ($mf) {
 });
 
 ?>
-´´´
+```
 
 ## This is a router, not a microframework
 Yes, there is a router, but it's not the only thing, please consider the [[Autoloader]], [[Dependency Injection]] and [[Settings]].

@@ -13,6 +13,7 @@ This is a PHP (5.3+) microframework based on [anonymous functions](http://php.ne
  * [PSR-0](http://www.php-fig.org/psr/psr-0/) autoloader
 
 ## Pages
+ * **[[F.A.Q.]]**
  * [[CGI Usage]]
  * [[CLI Usage]]
  * [[Priority]]

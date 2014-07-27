@@ -17,7 +17,7 @@ $mf('twig', function () {
 
 $mf('/', function () use ($mf) {
     echo $mf('twig')->render('index.html.twig', array(
-        'foo' => 'bar,
+        'foo' => 'bar',
     ));
 });
 

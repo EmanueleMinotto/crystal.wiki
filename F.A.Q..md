@@ -1,7 +1,7 @@
 ## There isn't a template engine, nor a database connection, etc...
 The only two things you need to obtain these services is an autoloader and a container for dependencies, and these are provided.
 
-For example: if you need a template engine, [Twig](http://twig.sensiolabs.org/) (that's my favourite) you have to download it, using [Composer](https://getcomposer.org/) or the default [[Autoloader]] and start using it:
+For example: if you need a template engine, [Twig](http://twig.sensiolabs.org/) (that's my favourite), you have to download it using [Composer](https://getcomposer.org/) or the default [[Autoloader]] and start using it:
 
 ```php
 <?php

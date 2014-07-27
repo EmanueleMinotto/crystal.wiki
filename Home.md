@@ -19,5 +19,5 @@ This is a PHP (5.3+) microframework based on [anonymous functions](http://php.ne
  * [[404]]
  * [[Dependency Injection]]
  * [[Settings]]
- * [[PSR-0 Autoloader]]
+ * [[Autoloader]]
  * [[Tip]]

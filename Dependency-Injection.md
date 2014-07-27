@@ -17,13 +17,13 @@ $mf('bar', function () {
 });
 
 $mf('/', function () use ($mf) {
-    var_dump($mf('bar') -> foo);
+    var_dump($mf('bar')->foo);
 });
 
 var_dump(
     $bar,
     $bar(),
-    $bar() -> foo
+    $bar()->foo
 );
 // object(Closure)[2]
 // object(Bar)[5]

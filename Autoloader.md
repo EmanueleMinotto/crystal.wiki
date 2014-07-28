@@ -28,7 +28,7 @@ Get a class
 // get_include_path() == '.;https://raw.github.com/fabpot/Pimple/master/lib/;/var/www/'
 // spl_autoload_extensions() == '.php,.class.php'
 
-require_once 'autoload.php';
+require_once 'microframework.php';
 
 // The autoloader looks for:
 // 1. ./Bar/Foo.php
@@ -47,7 +47,7 @@ Another example
 // get_include_path() == '.;https://raw.github.com/fabpot/Pimple/master/lib/;/var/www/'
 // spl_autoload_extensions() == '.php,.class.php'
 
-require_once 'autoload.php';
+require_once 'microframework.php';
 
 // The autoloader looks for https://raw.github.com/fabpot/Pimple/master/lib/Pimple.php
 // and download it in the sys_get_temp_dir() (if it is writable)
@@ -65,7 +65,7 @@ set_time_limit(0);
 // get_include_path() == '.;https://raw.github.com/fabpot/Pimple/master/lib/;/var/www/'
 // spl_autoload_extensions() == '.php,.class.php'
 
-require_once 'autoload.php';
+require_once 'microframework.php';
 
 // The autoloader looks for https://raw.github.com/fabpot/Pimple/master/lib/Pimple.php
 // and download it (creating the library structure) in:

@@ -1,7 +1,6 @@
 It's suggested to create the unused PHP [`main`](http://it2.php.net/manual/en/function.main.php) function.
 
 ```php
-<?php
 if (!function_exists('main')) {
     function main() {
         static $mf = null;
@@ -14,5 +13,4 @@ if (!function_exists('main')) {
 main('/', function () {
     echo 'Hello World!';
 });
-?>
 ```

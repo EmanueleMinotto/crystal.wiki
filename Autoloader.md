@@ -4,9 +4,7 @@ It uses PHP [SPL extensions](http://it1.php.net/manual/en/function.spl-autoload-
 
 ## Usage
 Add a local directory
-```php
-<?php
-
+``` php
 $p = ini_get('include_path');
 
 ini_set('include_path', $p . PATH_SEPARATOR . 'vendor/path');
@@ -14,8 +12,6 @@ ini_set('include_path', $p . PATH_SEPARATOR . 'vendor/path');
 
 Add a remote repository
 ```php
-<?php
-
 $p = ini_get('include_path');
 
 ini_set('include_path', $p . PATH_SEPARATOR . 'https://raw.github.com/fabpot/Pimple/master/lib/');
@@ -23,8 +19,6 @@ ini_set('include_path', $p . PATH_SEPARATOR . 'https://raw.github.com/fabpot/Pim
 
 Get a class
 ```php
-<?php
-
 // get_include_path() == '.;https://raw.github.com/fabpot/Pimple/master/lib/;/var/www/'
 // spl_autoload_extensions() == '.php,.class.php'
 
@@ -42,8 +36,6 @@ $Foo = new Bar\Foo;
 
 Another example
 ```php
-<?php
-
 // get_include_path() == '.;https://raw.github.com/fabpot/Pimple/master/lib/;/var/www/'
 // spl_autoload_extensions() == '.php,.class.php'
 
@@ -58,8 +50,6 @@ To download libraries in one of the include_path directories add `set_time_limit
 
 Download a class
 ```php
-<?php
-
 set_time_limit(0);
 
 // get_include_path() == '.;https://raw.github.com/fabpot/Pimple/master/lib/;/var/www/'

@@ -1,6 +1,5 @@
 Settings work like dependency injection, but you can't pass anything [`callable`](http://php.net/manual/en/language.types.callable.php).
 ```php
-<?php
 $mf('pi', M_PI);
 
 $mf('/', function () use ($mf) {
@@ -8,5 +7,4 @@ $mf('/', function () use ($mf) {
 });
 
 // Output: 3.1415926535898
-?>
 ```

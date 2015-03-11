@@ -6,7 +6,6 @@ It works like the routing system, except for the first parameter that must match
 Second parameter should be an [`anonymous function`](http://it2.php.net/manual/en/functions.anonymous.php), but can be a [`callable`](http://php.net/manual/en/language.types.callable.php).
 
 ```php
-<?php
 class Bar
 {
     public $foo = 5;
@@ -30,5 +29,4 @@ var_dump(
 //   public 'foo' => int 5
 // int 5
 // int 5
-?>
 ```

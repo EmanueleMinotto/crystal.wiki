@@ -22,4 +22,5 @@ This is a PHP (5.3+) microframework based on [anonymous functions](http://php.ne
  * [[Dependency Injection]]
  * [[Settings]]
  * [[Autoloader]]
+ * [[Testing]]
  * [[Tip]]

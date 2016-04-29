@@ -5,9 +5,7 @@ It uses PHP [SPL extensions](http://it1.php.net/manual/en/function.spl-autoload-
 ## Usage
 Add a local directory
 ``` php
-$p = ini_get('include_path');
-
-ini_set('include_path', $p . PATH_SEPARATOR . 'vendor/path');
+ini_set('include_path', ini_get('include_path').PATH_SEPARATOR.'vendor');
 ```
 
 Get a class

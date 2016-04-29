@@ -23,9 +23,5 @@ $mf('/', function () use ($mf) {
 ## This is a router, not a microframework
 Yes, there is a router, but it's not the only thing, please consider the [[Autoloader]], [[Dependency Injection]] and [[Settings]].
 
-## Why Vagrant has so few things?
-Because the Vagrant box should be used only for tests/debug, mainly to debug the framework itself. If you want you can develop your application there, but it's not a safe or a performing place.
-Consider to download only the `microframework.php` file if you want use it in your application.
-
 ## There's a bug/I have a suggestion
 Report it or fix/write it, read the [[Contributing]] guidelines and open a pull request. (Thanks)

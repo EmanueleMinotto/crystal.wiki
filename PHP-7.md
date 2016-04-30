@@ -6,7 +6,7 @@ Main PHP 7 features are based on [PHP FIG](http://www.php-fig.org/), because it'
 
 If the interface `Psr\Log\LoggerInterface` and the class `Psr\Log\LogLevel` are available, than a `$mf('logger')` utility becomes available too.
 
-Example:
+In the following example we will write `logger is here {"foo":"bar"}` in the [`syslog`](http://php.net/manual/en/function.syslog.php).
 ``` php
 
 // in this example we are using Composer to download the

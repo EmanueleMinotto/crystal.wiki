@@ -1,0 +1,23 @@
+The crystal microframework works with PHP 5.3+, so PHP 7 is included. Also many features are available since PHP 7 using [anonymous classes](http://php.net/manual/en/language.oop5.anonymous.php).
+
+Main PHP 7 features are based on [PHP FIG](http://www.php-fig.org/), because it's the only organization (with PHP itself) considered really cross-framework. Crystal already implements PSR-0 without the PHP 7 requirement, anyway other PSRs require classes, so PHP 7 is required.
+
+## Logger
+
+If the interface `Psr\Log\LoggerInterface` and the class `Psr\Log\LogLevel` are available, than a `$mf('logger')` utility becomes available too.
+
+Example:
+``` php
+
+// in this example we are using Composer to download the
+// dependency psr/log for the interface and the class required
+require_once 'vendor/autoload.php';
+$mf = require_once 'crystal.php';
+
+$mf('/', function () use (&$mf) {
+    $mf('logger')->info('logger is here', [
+        'foo' => 'bar',
+    ]);
+});
+
+```

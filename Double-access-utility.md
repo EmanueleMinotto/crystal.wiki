@@ -60,10 +60,10 @@ $function($tmp);
 
 var_dump(
     $tmp['foo'],
-    $tmp -> foo,
+    $tmp->foo,
     $tmp['foo'][0],
-    $tmp -> foo[0],
-    $tmp -> foo -> test
+    $tmp->foo[0],
+    $tmp->foo->test
 );
 
 // object(ArrayObject)[1]

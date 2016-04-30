@@ -9,5 +9,6 @@ This is a PHP (5.3+) microframework based on [anonymous functions](http://php.ne
  * command line usage
  * integrated [Dependency Injection](http://en.wikipedia.org/wiki/Dependency_injection) and settings system
  * named patterns
- * [PSR-0](http://www.php-fig.org/psr/psr-0/) autoloader, PSR-3 logger (PHP 7+ only)
+ * [PSR-0](http://www.php-fig.org/psr/psr-0/) autoloader
+ * PSR-3 logger (PHP 7+ only)
  * [[PHP 7]] ready

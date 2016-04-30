@@ -1,4 +1,6 @@
-This is an utility made to access to common global variables in a mode I prefer: `$mf('get')->foo` against `$_GET['foo']`.
+This is an utility made to access to common global variables in a mode I prefer:
+
+`$mf('get')->foo` against `$_GET['foo']`.
 
 Where's the utility?
  * you can use this function for other variables too

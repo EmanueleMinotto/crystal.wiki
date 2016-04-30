@@ -13,7 +13,7 @@ Get a class
 // get_include_path() == '.;/var/www/'
 // spl_autoload_extensions() == '.php,.class.php'
 
-require_once 'microframework.php';
+require_once 'crystal.php';
 
 // The autoloader looks for:
 // 1. ./Bar/Foo.php

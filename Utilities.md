@@ -9,10 +9,12 @@ $server = $mf('server');
 
 var_dump($server['SERVER_NAME']); // localhost
 
-$mf('get') // -> $_GET
-$mf('post') // -> $_POST
-$mf('cookie') // -> $_COOKIE
-$mf('env') // -> $_ENV
-$mf('request') // -> $_REQUEST
-$mf('server') // -> $_SERVER
+$mf('get') // -> $_GET (with double access)
+$mf('post') // -> $_POST (with double access)
+$mf('cookie') // -> $_COOKIE (with double access)
+$mf('env') // -> $_ENV (with double access)
+$mf('request') // -> $_REQUEST (with double access)
+$mf('server') // -> $_SERVER (with double access)
+
+$mf('double_access'); // -> Closure containing the double access utility
 ```

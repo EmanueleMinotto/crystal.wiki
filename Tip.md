@@ -6,7 +6,7 @@ if (!function_exists('main')) {
         static $mf;
 
         if (is_null($mf)) {
-            $mf = require_once 'microframework.php';
+            $mf = require_once 'crystal.php';
         }
 
         return call_user_func_array($mf, func_get_args());

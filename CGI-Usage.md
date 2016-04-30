@@ -11,10 +11,10 @@ second argument must be [callable](http://php.net/manual/en/language.types.calla
 ```php
 $mf('/', function () { /* ... */ });
 $mf('/', 'function');
-$mf('/', array($Object, 'method'));
+$mf('/', array($object, 'method'));
 $mf('/', array('Class', 'staticMethod'));
 $mf('/', 'Class::staticMethod');
-$mf('/', $Object); // Used with __invoke
+$mf('/', $object); // Used with __invoke
 ```
 
 HTTP request methods are the third parameter and are controlled using a regular expression.

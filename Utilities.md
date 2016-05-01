@@ -17,4 +17,7 @@ $mf('request') // -> $_REQUEST (with double access)
 $mf('server') // -> $_SERVER (with double access)
 
 $mf('double_access'); // -> Closure containing the double access utility
+
+$data = array( ... );
+$data = $mf('double_access', $data); // shortcut for the double access utility
 ```

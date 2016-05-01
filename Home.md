@@ -2,6 +2,13 @@ Welcome to the crystal wiki!
 
 This is a PHP (5.3+) microframework based on [anonymous functions](http://php.net/manual/en/functions.anonymous.php).
 
+```php
+$mf = require_once('crystal.php');
+
+$mf('/', function () {
+    echo 'Hello World!';
+});
+```
 ## Features
  * requested URLs matched using regular expressions
  * request methods (matches using regular expressions too)

@@ -80,3 +80,5 @@ var_dump(
 // string 'bar' (length=3)
 // float 6.42
 ```
+
+The same thing can be done with `$tmp = $mf('double_access', $tmp)`.

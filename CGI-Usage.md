@@ -50,3 +50,5 @@ $mf('/(?P<user>[^\/]+)/(?P<verb>[^\/]+)', function ($verb, $user) {
 // http://localhost/bob/hello
 // Output: hello bob!
 ```
+
+**Attention:** don't forget to configure your [[webserver|Webserver Configuration]]!

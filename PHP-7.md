@@ -24,21 +24,6 @@ $mf('/', function () use (&$mf) {
 
 ```
 
-The logger class can be used to decorate an already existing logger, to do this use it with the `setLogger` method.
-
-For example:
-```php
-
-// $sharedLogger must be an instance of \Psr\Log\LoggerInterface
-$mf('logger')->setLogger($sharedLogger);
-
-// $sharedLogger will be used instead of syslog
-$mf('logger')->info('logger is here', [
-    'foo' => 'bar',
-]);
-
-```
-
 ## Container
 
 See https://www.php-fig.org/psr/psr-11/

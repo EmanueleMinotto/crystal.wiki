@@ -29,4 +29,4 @@ Report it or fix/write it, read the [[Contributing]] guidelines and open a pull 
 Following the original idea, nothing was defined in the test environment.
 The framework is tested using Travis CI and [phpt files](http://qa.php.net/phpt_details.php) through PHPUnit.
 
-[![Build Status](https://travis-ci.org/EmanueleMinotto/crystal.svg?branch=master)](https://travis-ci.org/EmanueleMinotto/crystal)
+![Continuous Integration](https://github.com/EmanueleMinotto/crystal/workflows/Continuous%20Integration/badge.svg)

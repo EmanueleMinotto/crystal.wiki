@@ -17,5 +17,3 @@ $mf('/', function () {
  * integrated [[Dependency Injection]] and settings system
  * named patterns
  * [PSR-0](http://www.php-fig.org/psr/psr-0/) autoloader
- * PSR-3 logger (PHP 7+ only)
- * [[PHP 7]] ready

@@ -1,6 +1,7 @@
 The [template engine](https://en.wikipedia.org/wiki/Template_processor) is a super simple way to build user interfaces.
 
 Consider this example: you just want to display an HTML output with a variable name.
+
 Create a file `example.html.php` with the following content:
 
 ```html

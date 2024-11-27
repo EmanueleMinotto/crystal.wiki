@@ -135,7 +135,3 @@ Now the application should be running at `http://localhost:8080`.
 > **note**
 >
 > This server is for development only. It is **not** recommended to use it in production.
-
-=====
-
-*Original content: [Webserver Configuration - Documentation - Silex - The PHP micro-framework based on the Symfony Components](http://silex.sensiolabs.org/doc/master/web_servers.html)*

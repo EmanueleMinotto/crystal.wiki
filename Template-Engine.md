@@ -20,7 +20,7 @@ and render it with the following code:
 
 ```php
 $mf(function () use ($mf) {
-    $tpl = $mf('template_engine');
+    $tpl = $mf('template');
 
     echo $tpl('example.html.php', array(
         'name' => 'user',

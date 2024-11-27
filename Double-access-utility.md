@@ -17,7 +17,7 @@ If a variable is not defined you don't have to catch errors because undefined ce
 ```php
 // URL is http://hostname/path?lorem=ipsum
 
-$function = $fn('double_access');
+$function = $fn('utils:double-access');
 
 var_dump(
     $function($_GET),
@@ -48,7 +48,7 @@ var_dump(
 
 ## Usage on other variables
 ```php
-$function = $fn('double_access');
+$function = $fn('utils:double-access');
 
 $tmp = array(
     'foo' => array(
@@ -81,4 +81,4 @@ var_dump(
 // float 6.42
 ```
 
-The same thing can be done with `$tmp = $mf('double_access', $tmp)`.
+The same thing can be done with `$tmp = $mf('utils:double-access', $tmp)`.

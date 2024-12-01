@@ -3,14 +3,17 @@ The logger is provided in two different ways based on the PHP version that's use
 
 Both the implementations use [`syslog`](https://www.php.net/manual/en/function.syslog.php), so you can manage the implementation through [`openlog`](https://www.php.net/manual/en/function.openlog.php).
 
+The logger allows also placeholders inside the message, like defined in [this section of PSR-3](https://www.php-fig.org/psr/psr-3/#12-message): for each key in the context, all the placeholders defined as `{key}` inside the message will be replaced with the related context value.
+
 ### PHP 5 version
 
 ```php
 $mf(function () use ($mf) {
     $logger = $mf('logger');
 
-    $logger('info', 'lorem ipsum', array(
+    $logger('info', 'lorem {placeholder}', array(
         'foo' => true,
+        'placeholder' => 'ipsum',
     ));
     $logger('debug', 'dolor sit amet');
 });
@@ -79,8 +82,9 @@ $mf(function () use ($mf) {
     $logger->info('lorem ipsum', array(
         'foo' => true,
     ));
-    $logger->debug('dolor sit amet', array(
+    $logger->debug('dolor {placeholder} amet', array(
         'bar' => 1,
+        'placeholder' => 'sit',
     ));
     $logger->emergency('consectetur adipisci elit');
 });
@@ -90,6 +94,6 @@ in this case output will be
 
 ```
 info: lorem ipsum - {"bar":"test","foo":true}
-debug: dolor sit amet - {"bar":1}
+debug: dolor sit amet - {"bar":1,"placeholder":"sit"}
 emergency: consectetur adipisci elit - {"bar":"test"}
 ```

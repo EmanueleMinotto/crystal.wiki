@@ -29,3 +29,34 @@ var_dump(
 // int 5
 // int 5
 ```
+
+## Container 
+
+See https://www.php-fig.org/psr/psr-11/
+
+If PHP 7 or a newer version is used, than a `$mf('container')` utility becomes available too.<br/>
+The container will have the same values of those defined in the above section.
+
+```php
+class Bar
+{
+    public $foo = 5;
+}
+
+$mf('bar', function () {
+    return new Bar;
+});
+
+$mf('/', function () use ($mf) {
+    var_dump(
+        $mf('container')->has('bar'),
+        $mf('container')->has('test'),
+        $mf('container')->get('bar')
+    );
+});
+
+// bool true
+// bool false
+// object(Bar)[5]
+//   public 'foo' => int 5
+```

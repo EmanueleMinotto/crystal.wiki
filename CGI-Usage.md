@@ -52,3 +52,19 @@ $mf('/(?P<user>[^\/]+)/(?P<verb>[^\/]+)', function ($verb, $user) {
 ```
 
 **Attention:** don't forget to configure your [[webserver|Webserver Configuration]]!
+
+## Page not found
+
+The [HTTP 404 error](https://en.wikipedia.org/wiki/HTTP_404) is defined as a regular expression too and is matched if no one of **currently** defined regular expressions match current URL.
+To retrieve the 404 regular expression call the function with the argument `router:not-found` (available only if not in CLI mode).
+```php
+$mf('/', function () {
+    echo 'Hello World!';
+});
+
+$mf($mf('router:not-found'), function () {
+    echo 'Error 404: Page not Found';
+});
+```
+
+This is part of the microframework [[Utilities]].

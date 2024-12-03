@@ -16,4 +16,10 @@ $mf('/', function () {
  * command line usage
  * integrated [[Dependency Injection]] and settings system
  * named patterns
- * [PSR-0](http://www.php-fig.org/psr/psr-0/) autoloader
+ * [PSR-0](http://www.php-fig.org/psr/psr-0/) [[autoloader]]
+ * an [[Autoloader]] based on the [PSR-0](https://www.php-fig.org/psr/psr-0/) standard
+ * a [[Dependency Injection]] system, based on [PSR-11](https://www.php-fig.org/psr/psr-11/)
+ * a [[Template Engine]]
+ * a [[Logger]] available from PHP 5, based on [PSR-3](https://www.php-fig.org/psr/psr-3/)
+ * a [[Database]] interaction system
+ * **no external dependencies, just a single PHP file!**

@@ -1,8 +1,16 @@
-The crystal microframework offers some utilities, like the [[404]] route.
+The crystal microframework offers some utilities, like the [[404]] route.<br />
+But there are other utilities offered!
 
-These utilities are really simple and are defined like the [[Settings]] and [[Dependency Injection]] items.
+The utilities are:
+* an [[Autoloader]] based on the [PSR-0](https://www.php-fig.org/psr/psr-0/) standard
+* a [[Dependency Injection]] system, with a signature based on [PSR-11](https://www.php-fig.org/psr/psr-11/)
+* a [[Template Engine]] available from PHP 5
+* a [[Logger]] available from PHP 5, with a signature based on [PSR-3](https://www.php-fig.org/psr/psr-3/)
+* storable [[Settings]]
+* a [[Database]] interaction system
+* a [[Double access utility]]
 
-Currently defined utilities are:
+Excluding the utilities described above, other utilities are:
 
 ``` php
 $server = $mf('server');
@@ -15,9 +23,4 @@ $mf('cookie') // -> $_COOKIE (with double access)
 $mf('env') // -> $_ENV (with double access)
 $mf('request') // -> $_REQUEST (with double access)
 $mf('server') // -> $_SERVER (with double access)
-
-$mf('utils:double-access'); // -> Closure containing the double access utility
-
-$data = array( ... );
-$data = $mf('utils:double-access', $data); // shortcut for the double access utility
 ```

@@ -38,7 +38,7 @@ $mf(function () use ($mf) {
     var_dump($db->read('crystal_test', $createdId));
     // we'll receive an array with columns as keys and associated values
     // array(2) {
-    //  ["id"]=> int(1)
+    //  ["id"]=> string(1) "1"
     //  ["name"]=> string(3) "foo"
     // }
 

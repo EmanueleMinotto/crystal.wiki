@@ -1,6 +1,3 @@
-## This is a router, not a microframework
-Yes, there is a router, but it's not the only thing, please consider the [[Autoloader]], [[Dependency Injection]], [[Template Engine]], [[Logger]] and [[Settings]].
-
 ## There's a bug/I have a suggestion
 Report it or fix/write it, read the [[Contributing]] guidelines and open a pull request. (Thanks)
 

@@ -25,17 +25,17 @@ $mf(function () use ($mf) {
     // we need to create a table to show the interaction
     // the `query` method accepts as 2nd argument an array of parameters, which will be passed to the query
     // and returns an array of all the output, this is useful for SELECTs with joins
-    $db->query('CREATE TABLE crystal_test (id INTEGER PRIMARY KEY, name TEXT NOT NULL)');
+    $db->query('CREATE TABLE my_table (id INTEGER PRIMARY KEY, name TEXT NOT NULL)');
 
     // create a first row and store the inserted id in a variable
     // for example in MySQL you don't need to pass an id if it's
     // auto increment, but you'll need to know what's inserted
-    $createdId = $db->create('crystal_test', [
+    $createdId = $db->create('my_table', [
         'id' => 1,
         'name' => 'foo',
     ]);
 
-    var_dump($db->read('crystal_test', $createdId));
+    var_dump($db->read('my_table', $createdId));
     // we'll receive an array with columns as keys and associated values
     // array(2) {
     //  ["id"]=> string(1) "1"
@@ -43,7 +43,7 @@ $mf(function () use ($mf) {
     // }
 
     // will update the row with id=1 setting the column name to "bar"
-    $db->update('crystal_test', [
+    $db->update('my_table', [
         'name' => 'bar',
     ], 1);
 
@@ -63,34 +63,34 @@ $mf(function () use ($mf) {
     $db = $mf('database');
     $db::setPdo(new PDO('sqlite::memory:'));
 
-    // select all rows in the table crystal_test
-    $rows = $db->select('crystal_test');
+    // select all rows in the table my_table
+    $rows = $db->select('my_table');
 
     // select only the column "id", by default selects "*"
-    $rows = $db->select('crystal_test', 'id');
+    $rows = $db->select('my_table', 'id');
     // select only specific columns
-    $rows = $db->select('crystal_test', ['v1', 'v2']);
+    $rows = $db->select('my_table', ['v1', 'v2']);
 
     // select by column and value
-    $db->select('crystal_test', null, [
+    $db->select('my_table', null, [
         'column' => 'value',
     ]);
 
     // select by custom query
-    $db->select('crystal_test', null, [
+    $db->select('my_table', null, [
         'column1 = ? OR column2 = ?' => ['value1', 'value2'],
     ]);
 
     // select by multiple custom conditions
-    $db->select('crystal_test', null, [
+    $db->select('my_table', null, [
         'column1 = ? OR column1 = ?' => ['value1', 'value2'],
         'column3 LIKE ?' => '%value3%',
     ]);
 
     // select sorted
-    $db->select('crystal_test', ['id', 'column1'], [], 'id DESC');
+    $db->select('my_table', ['id', 'column1'], [], 'id DESC');
 
     // select limited
-    $db->select('crystal_test', ['id', 'column1'], [], null, 2);
+    $db->select('my_table', ['id', 'column1'], [], null, 2);
 });
 ```

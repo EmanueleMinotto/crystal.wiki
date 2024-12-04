@@ -14,10 +14,9 @@ $mf('/', function () {
  * request methods (matches using regular expressions too)
  * differenced [FIFO](http://en.wikipedia.org/wiki/FIFO) [queues](http://en.wikipedia.org/wiki/Queue_%28abstract_data_type%29) for each `$priority`
  * command line usage
- * integrated [[Dependency Injection]] and settings system
+ * integrated [[Dependency Injection]] (based on [PSR-11](https://www.php-fig.org/psr/psr-11/)) and settings system
  * named patterns
  * an [[Autoloader]] based on the [PSR-0](https://www.php-fig.org/psr/psr-0/) standard
- * a [[Dependency Injection]] system, based on [PSR-11](https://www.php-fig.org/psr/psr-11/)
  * a [[Template Engine]]
  * a [[Logger]] available from PHP 5, based on [PSR-3](https://www.php-fig.org/psr/psr-3/)
  * a [[Database]] interaction system

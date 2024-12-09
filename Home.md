@@ -22,4 +22,5 @@ $mf('/', function () {
  * a [[Template Engine]]
  * a [[Logger]] available from PHP 5, based on [PSR-3](https://www.php-fig.org/psr/psr-3/)
  * a [[Database]] interaction system
+ * an [[Event Listener]] to listen and dispatch events
  * **no external dependencies, just a single PHP file!**

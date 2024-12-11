@@ -41,22 +41,27 @@ The container will have the same values of those defined in the above section.
 class Bar
 {
     public $foo = 5;
+
+    public function __construct($value) { $this->foo = $value ?: 5; }
 }
 
-$mf('bar', function () {
-    return new Bar;
+$mf('bar', function ($value = 5) {
+    return new Bar($value);
 });
 
 $mf('/', function () use ($mf) {
     var_dump(
         $mf('container')->has('bar'),
         $mf('container')->has('test'),
-        $mf('container')->get('bar')
+        $mf('container')->get('bar'),
+        $mf('container')->get('bar', 7)
     );
 });
 
 // bool true
 // bool false
-// object(Bar)[5]
+// object(Bar)
 //   public 'foo' => int 5
+// object(Bar)
+//   public 'foo' => int 7
 ```

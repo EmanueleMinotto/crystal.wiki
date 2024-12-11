@@ -37,6 +37,8 @@ See https://www.php-fig.org/psr/psr-11/
 If PHP 7 or a newer version is used, than a `$mf('container')` utility becomes available too.<br/>
 The container will have the same values of those defined in the above section.
 
+Using the PHP 7 class, additional arguments can be passed to the service constructor.
+
 ```php
 class Bar
 {

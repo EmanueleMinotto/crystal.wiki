@@ -94,3 +94,56 @@ $mf(function () use ($mf) {
     $db->select('my_table', ['id', 'column1'], [], null, 2);
 });
 ```
+
+## Transactions
+
+Using the [database transactions](https://en.wikipedia.org/wiki/Database_transaction), you can group operations without applying the changes if one of these operations fails.
+
+
+```php
+$mf(function () use ($mf) {
+    $db = $mf('database');
+    $db::setPdo(new PDO('sqlite::memory:'));
+
+    $db->transactional(function () use ($db) {
+        $db->create('my_table', [
+            'id' => 1,
+            'name' => 'test',
+        ]);
+
+        // $db->inTransaction() === true
+
+        $db->read('not_existing_table', 1);
+    });
+});
+```
+
+In this case, the row `(1, 'test')` won't be inserted in the table `my_table` (even if it exists, we created and used it in previous examples) because the next operations will fail, this will rollback all the changes.
+
+The same grouping can be done with the single operations.
+
+```php
+$mf(function () use ($mf) {
+    $db = $mf('database');
+    $db::setPdo(new PDO('sqlite::memory:'));
+
+    $db->beginTransaction();
+
+    try {
+        $db->create('my_table', [
+            'id' => 1,
+            'name' => 'test',
+        ]);
+
+        // $db->inTransaction() === true
+
+        $db->read('not_existing_table', 1);
+
+        $db->commit();
+    } catch (Throwable $exception) {
+        $db->rollBack();
+
+        throw $exception;
+    }
+});
+```

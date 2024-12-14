@@ -6,8 +6,7 @@ It works like the routing system, except for the first parameter that must match
 The second parameter should be an [`anonymous function`](http://it2.php.net/manual/en/functions.anonymous.php), but can be a [`callable`](http://php.net/manual/en/language.types.callable.php).
 
 ```php
-class Bar
-{
+class Bar {
     public $foo = 5;
 }
 
@@ -40,8 +39,7 @@ The container will have the same values of those defined in the above section.
 Using the PHP 7 class, additional arguments can be passed to the service constructor.
 
 ```php
-class Bar
-{
+class Bar {
     public $foo = 5;
 
     public function __construct($value) { $this->foo = $value ?: 5; }
@@ -67,3 +65,63 @@ $mf('/', function () use ($mf) {
 // object(Bar)
 //   public 'foo' => int 7
 ```
+
+### Autowiring
+
+Autowiring is the ability of the container to automatically create and inject dependencies.<br />
+This can be done in crystal using the `make` method of the container, this will understand when we are trying to create an object from an existing class and will try to guess the dependencies required for the class (so necessary for the `__construct` method).
+
+In the following example, should not be possible to create the class `Bar` without passing to it an instance of the dependency `Foo`, so the container inspects all the parameters required in the `Bar::__construct` method and if a dependency is not available will try to create it and inject it into the container.
+
+```php
+namespace TestContainerAutowiring;
+
+class Foo {
+    private $lorem = 'ipsum';
+}
+
+class Bar {
+    private $foo;
+
+    public function __construct(Foo $foo) {
+        $this->foo = $foo;
+    }
+}
+
+$mf(function () use ($mf) {
+    $value = $mf('container')->make(Bar::class);
+
+    var_dump($value);
+});
+```
+
+At the end, we will have 2 container elements: `TestContainerAutowiring\Bar` and `TestContainerAutowiring\Foo`.<br/>
+While `$value` will contain just the `TestContainerAutowiring\Bar` instance.
+
+#### Autowiring Aliases
+
+Sometimes classes require interfaces, you can set a default class for them through aliases.
+
+```php
+
+interface FooInterface {}
+
+class Foo implements FooInterface {
+    private $lorem = 'ipsum';
+}
+
+class Bar {
+    private $foo;
+
+    public function __construct(FooInterface $foo) {
+        $this->foo = $foo;
+    }
+}
+
+$mf(function () use ($mf) {
+    $mf('container')->alias('FooInterface', 'Foo');
+
+    $value = $mf('container')->make('Bar');
+
+    var_dump($value);
+});

@@ -1,16 +1,7 @@
-The crystal microframework offers some utilities, like the [[404]] route.<br />
+The crystal microframework offers some utilities, like the [404](https://github.com/EmanueleMinotto/crystal/wiki/CGI-Usage#page-not-found) route.<br />
 But there are other utilities offered!
 
-The utilities are:
-* an [[Autoloader]] based on the [PSR-0](https://www.php-fig.org/psr/psr-0/) standard
-* a [[Dependency Injection]] system, with a signature based on [PSR-11](https://www.php-fig.org/psr/psr-11/)
-* a [[Template Engine]] available from PHP 5
-* a [[Logger]] available from PHP 5, with a signature based on [PSR-3](https://www.php-fig.org/psr/psr-3/)
-* storable [[Settings]]
-* a [[Database]] interaction system
-* a [[Double access utility]]
-
-Excluding the utilities described above, other utilities are:
+Excluding the utilities described in the [[Home]], other utilities are:
 
 ``` php
 $server = $mf('server');

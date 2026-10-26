@@ -1,6 +1,6 @@
 ## I get a blank page
 
-Enable the [[Errors]] handling with the debug mode, the page will show the exception:
+Enable the \[\[Errors]] handling with the debug mode, the page will show the exception:
 
 ```php
 $mf('errors')->enable(true);
@@ -10,7 +10,7 @@ Never use the debug mode on a public website: use `$mf('errors')->enable()` ther
 
 ## Every page except the home is a 404 of the webserver
 
-The webserver has to send every request to `index.php`, see [[Webserver Configuration]].
+The webserver has to send every request to `index.php`, see \[\[Webserver Configuration]].
 With Apache, check that `mod_rewrite` is enabled and that the `.htaccess` file is uploaded (files starting with a dot are often hidden by FTP clients).
 
 ## Can I use crystal in a subdirectory?
@@ -20,7 +20,7 @@ With Apache, set `RewriteBase /my-app` in the `.htaccess` file.
 
 ## My callback returns a string but the page is empty
 
-Returned strings are ignored: print them with `echo`, or return an array (a JSON response) or a [[response|Request Response]].
+Returned strings are ignored: print them with `echo`, or return an array (a JSON response) or a \[\[response|Request Response]].
 
 ```php
 $mf->get('/', function () {
@@ -40,7 +40,7 @@ The output of the route callbacks is buffered, so headers, cookies and sessions 
 
 ## `$mf(function () { ... })` doesn't work in my website
 
-A callback without a path is a command line script, see [[CLI Usage]].
+A callback without a path is a command line script, see \[\[CLI Usage]].
 In a website, configure the services at the beginning of `index.php` and use them in the routes:
 
 ```php
@@ -94,6 +94,6 @@ Every version from PHP 7.0 to PHP 8.5, all of them are tested by the continuous 
 Report it or fix it: read the [contributing guidelines](https://github.com/EmanueleMinotto/crystal/blob/master/.github/CONTRIBUTING.md) and open a pull request. (Thanks)
 
 Following the original idea, nothing was defined in the test environment: the framework is tested using GitHub Actions and [phpt files](https://qa.php.net/phpt_details.php) through PHPUnit.
-The examples of the [[Getting Started]] and [[Cookbook]] pages are tested too.
+The examples of the \[\[Getting Started]] and \[\[Cookbook]] pages are tested too.
 
 ![Continuous Integration](https://github.com/EmanueleMinotto/crystal/workflows/Continuous%20Integration/badge.svg)

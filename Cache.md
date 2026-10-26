@@ -140,9 +140,9 @@ $cache::setDriver('chain', [
 ]);
 ```
 
--   `get` returns the value from the first driver that has it and copies it in the previous drivers, with the remaining time-to-live
--   `set`, `delete` and `clear` act on every driver
--   `has` is true when any driver has the key
+*   `get` returns the value from the first driver that has it and copies it in the previous drivers, with the remaining time-to-live
+*   `set`, `delete` and `clear` act on every driver
+*   `has` is true when any driver has the key
 
 Values are stored in each driver together with their expiration timestamp, so the drivers of a chain shouldn't be read directly.
 
@@ -192,5 +192,5 @@ Namespaces follow the same rules as keys. Internally keys are prefixed by the na
 
 ## Notes
 
--   The API is similar to [PSR-16](https://www.php-fig.org/psr/psr-16/) (Simple Cache), but not a strict implementation.
--   Call `setDriver` once before the first cache use. The driver is shared by every cache instance, namespaced ones included.
+*   The API is similar to [PSR-16](https://www.php-fig.org/psr/psr-16/) (Simple Cache), but not a strict implementation.
+*   Call `setDriver` once before the first cache use. The driver is shared by every cache instance, namespaced ones included.

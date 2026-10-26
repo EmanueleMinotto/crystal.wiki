@@ -2,18 +2,16 @@ This page builds a small application from scratch: a page, a JSON API and a data
 
 ## Requirements
 
--   PHP 7.0 or newer, nothing else: no Composer, no extensions
--   the [PDO](https://www.php.net/manual/en/book.pdo.php) extension with a driver (like `pdo_sqlite` or `pdo_mysql`) to use the [[Database]]
+*   PHP 7.0 or newer, nothing else: no Composer, no extensions
+*   the [PDO](https://www.php.net/manual/en/book.pdo.php) extension with a driver (like `pdo_sqlite` or `pdo_mysql`) to use the \[\[Database]]
 
 ## Installation
 
 Download [`crystal.php`](https://raw.githubusercontent.com/EmanueleMinotto/crystal/master/crystal.php) and create an `index.php` file next to it:
 
-```
-my-app/
-├── crystal.php
-└── index.php
-```
+    my-app/
+    ├── crystal.php
+    └── index.php
 
 ```php
 <?php
@@ -31,7 +29,7 @@ Start the PHP built-in webserver from the `my-app` directory and open http://loc
 php -S localhost:8080 index.php
 ```
 
-The built-in webserver is for development only: on a real server every request has to be sent to `index.php`, see [[Webserver Configuration]].
+The built-in webserver is for development only: on a real server every request has to be sent to `index.php`, see \[\[Webserver Configuration]].
 
 ## 1. Routes and parameters
 
@@ -48,11 +46,11 @@ $ curl http://localhost:8080/hello/Alice
 Hello Alice!
 ```
 
-There are `post`, `put`, `patch` and `delete` routes too, see [[Routing]].
+There are `post`, `put`, `patch` and `delete` routes too, see \[\[Routing]].
 
 ## 2. Error pages
 
-Enable the [[Errors]] handling as soon as possible: paths without a route receive a 404 page and exceptions an error page, instead of a blank page.
+Enable the \[\[Errors]] handling as soon as possible: paths without a route receive a 404 page and exceptions an error page, instead of a blank page.
 
 ```php
 $mf('errors')->enable();     // in production
@@ -76,7 +74,7 @@ $ curl http://localhost:8080/api/status
 
 ## 4. A database
 
-Connect the [[Database]] service once, then the callbacks receive it as the `$database` parameter (services are injected by name):
+Connect the \[\[Database]] service once, then the callbacks receive it as the `$database` parameter (services are injected by name):
 
 ```php
 $mf('database')::setPdo(new PDO('sqlite:'.__DIR__.'/notes.sqlite'));
@@ -89,7 +87,7 @@ $mf->get('/api/notes', function ($database) {
 
 ## 5. Validating the input
 
-`$request->validate()` returns the valid fields, or answers with a 422 response listing the errors (see [[Validation]]):
+`$request->validate()` returns the valid fields, or answers with a 422 response listing the errors (see \[\[Validation]]):
 
 ```php
 $mf->post('/api/notes', function ($request, $response, $database) {
@@ -113,7 +111,7 @@ $ curl -X POST -H 'Content-Type: application/json' -d '{}' http://localhost:8080
 
 ## 6. An HTML page
 
-The [[Template Engine]] renders PHP files, `$this->e()` escapes the values:
+The \[\[Template Engine]] renders PHP files, `$this->e()` escapes the values:
 
 `templates/notes.html.php`:
 
@@ -180,6 +178,6 @@ $mf->post('/api/notes', function ($request, $response, $database) {
 
 ## Next steps
 
--   the [[Cookbook]] has complete applications: an API, a website with login, a contact form, ...
--   [[Routing]], [[Request Response]] and [[Middleware]] describe how requests are handled
--   [[When to use crystal]] explains how to publish the application on a free hosting
+*   the \[\[Cookbook]] has complete applications: an API, a website with login, a contact form, ...
+*   \[\[Routing]], \[\[Request Response]] and \[\[Middleware]] describe how requests are handled
+*   \[\[When to use crystal]] explains how to publish the application on a free hosting

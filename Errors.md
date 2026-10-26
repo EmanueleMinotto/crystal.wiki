@@ -8,7 +8,7 @@ $mf('errors')->enable();      // production
 $mf('errors')->enable(true);  // debug mode: details of the exceptions are shown, never use it in production
 ```
 
-For example, with the [[Configuration]]:
+For example, with the \[\[Configuration]]:
 
 ```php
 $mf('errors')->enable((bool) $mf('config')->env('APP_DEBUG', false));
@@ -34,15 +34,15 @@ $mf('errors')->abort(429, 'Slow down', ['Retry-After' => '60']);
 ```
 
 Any exception with a `getStatusCode()` method (and optionally `getHeaders()`), like the Symfony HTTP exceptions, is handled the same way.
-Exceptions with a `getErrors()` method, like the ones thrown by the [[Validation]], list their errors in the response.
+Exceptions with a `getErrors()` method, like the ones thrown by the \[\[Validation]], list their errors in the response.
 
 ## Exceptions
 
 When a route callback throws an exception:
 
--   the output of the callbacks is discarded and an error response is sent, the next callbacks aren't invoked
--   exceptions with a 5xx status code (any exception without a status code is a 500) are reported, by default to the [[Logger]]
--   the response is JSON when the client asks for it (`Accept` header or JSON body) or for the paths of the `json` option, an HTML page otherwise
+*   the output of the callbacks is discarded and an error response is sent, the next callbacks aren't invoked
+*   exceptions with a 5xx status code (any exception without a status code is a 500) are reported, by default to the \[\[Logger]]
+*   the response is JSON when the client asks for it (`Accept` header or JSON body) or for the paths of the `json` option, an HTML page otherwise
 
 Exceptions thrown outside the route callbacks are handled too.
 
@@ -66,7 +66,7 @@ $mf->post('/contact', $send);
 // PUT /contact  → 405 Method Not Allowed, Allow: GET, POST
 ```
 
-When [[CORS]] is enabled, `OPTIONS` requests are an exception: they receive a 204 response with the `Allow` header.
+When \[\[CORS]] is enabled, `OPTIONS` requests are an exception: they receive a 204 response with the `Allow` header.
 Routes with a priority are matched before deciding.
 
 ## Custom error pages
@@ -89,7 +89,7 @@ When the renderer throws an exception, it's reported and the default response is
 
 ## Reporting
 
-Exceptions with a 5xx status code are sent to the [[Logger]], the reporter replaces it:
+Exceptions with a 5xx status code are sent to the \[\[Logger]], the reporter replaces it:
 
 ```php
 $mf('errors')->setReporter(function ($exception) {
@@ -133,5 +133,5 @@ Fatal errors (like exhausted memory) can't be handled.
 
 ## Details
 
--   a route using the `router:not-found` pattern (see [[Routing]]) replaces the automatic 404 response
--   the methods used by the router are available too: `handle($exception)` returns the response of an exception, `response($status, $exception)` and `notFound($methods)` render error responses, `send($response)` sends them even when the headers have already been sent
+*   a route using the `router:not-found` pattern (see \[\[Routing]]) replaces the automatic 404 response
+*   the methods used by the router are available too: `handle($exception)` returns the response of an exception, `response($status, $exception)` and `notFound($methods)` render error responses, `send($response)` sends them even when the headers have already been sent

@@ -5,16 +5,14 @@ Classes are searched in the directories of the [`include_path`](https://www.php.
 
 Add the directory of your classes to the `include_path`:
 
-```
-my-app/
-├── crystal.php
-├── index.php
-└── src/
-    └── App/
-        ├── PostRepository.php    # App\PostRepository
-        └── Mail/
-            └── Welcome.php       # App\Mail\Welcome, or App_Mail_Welcome
-```
+    my-app/
+    ├── crystal.php
+    ├── index.php
+    └── src/
+        └── App/
+            ├── PostRepository.php    # App\PostRepository
+            └── Mail/
+                └── Welcome.php       # App\Mail\Welcome, or App_Mail_Welcome
 
 ```php
 <?php
@@ -26,7 +24,7 @@ $mf = require __DIR__.'/crystal.php';
 $posts = new App\PostRepository($mf('database')); // loads src/App/PostRepository.php
 ```
 
-Route parameters typed with these classes receive an instance too (see [[Dependency Injection]]):
+Route parameters typed with these classes receive an instance too (see \[\[Dependency Injection]]):
 
 ```php
 $mf->get('/api/posts', function (App\PostRepository $posts) {
@@ -48,6 +46,6 @@ $mf->get('/api/posts', function (App\PostRepository $posts) {
 $foo = new Bar\Foo();
 ```
 
--   `_` in the class name is a directory separator (`Bar_Foo` is `Bar/Foo.php`), in the namespace it isn't
--   directories of the `include_path` that don't exist are skipped
--   it works together with other autoloaders, like the one of Composer
+*   `_` in the class name is a directory separator (`Bar_Foo` is `Bar/Foo.php`), in the namespace it isn't
+*   directories of the `include_path` that don't exist are skipped
+*   it works together with other autoloaders, like the one of Composer

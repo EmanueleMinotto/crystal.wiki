@@ -1,13 +1,11 @@
 A contact form: the errors are shown next to the fields, valid messages are sent by email and each visitor can send at most 3 messages per hour.
 During development the emails are saved as `.eml` files instead of being sent.
 
-```
-contact-form/
-├── templates/
-│   └── contact.html.php
-├── crystal.php
-└── index.php
-```
+    contact-form/
+    ├── templates/
+    │   └── contact.html.php
+    ├── crystal.php
+    └── index.php
 
 `index.php`:
 
@@ -136,10 +134,10 @@ $mf->post('/contact', function ($request, $response, $validator, $template, $lim
 
 ## How it works
 
--   `check()` returns the errors of each field instead of stopping the request (see [[Validation]]), so the form is shown again with the values sent
--   the [[Rate Limiting]] counts only the messages sent, invalid forms don't count
--   after sending, the browser is redirected to `/contact?sent=1` ([Post/Redirect/Get](https://en.wikipedia.org/wiki/Post/Redirect/Get)): reloading the page doesn't send the message again
--   the custom driver of the [[Mailer]] saves each email as an `.eml` file, which email clients can open; with the `SMTP_HOST`, `SMTP_USERNAME` and `SMTP_PASSWORD` environment variables the emails are sent (see [[Configuration]] for `.env` files)
+*   `check()` returns the errors of each field instead of stopping the request (see \[\[Validation]]), so the form is shown again with the values sent
+*   the \[\[Rate Limiting]] counts only the messages sent, invalid forms don't count
+*   after sending, the browser is redirected to `/contact?sent=1` ([Post/Redirect/Get](https://en.wikipedia.org/wiki/Post/Redirect/Get)): reloading the page doesn't send the message again
+*   the custom driver of the \[\[Mailer]] saves each email as an `.eml` file, which email clients can open; with the `SMTP_HOST`, `SMTP_USERNAME` and `SMTP_PASSWORD` environment variables the emails are sent (see \[\[Configuration]] for `.env` files)
 
 A submission with errors:
 
@@ -147,14 +145,12 @@ A submission with errors:
 $ curl -X POST localhost:8080/contact -d 'name=Bob&email=bob&message=Hi'
 ```
 
-```
-Contact us
-Name [Bob]
-Email [bob]    The email field must be a valid email address.
-Message [Hi]   The message field must be between 10 and 2000.
-```
+    Contact us
+    Name [Bob]
+    Email [bob]    The email field must be a valid email address.
+    Message [Hi]   The message field must be between 10 and 2000.
 
 ## Going further
 
--   add a hidden field that people don't fill but bots do, and ignore the messages that have it
--   protect the form with a [[CSRF]] token, when the form is used by logged in users
+*   add a hidden field that people don't fill but bots do, and ignore the messages that have it
+*   protect the form with a \[\[CSRF]] token, when the form is used by logged in users

@@ -1,4 +1,4 @@
-The `csrf` service protects forms from [Cross-Site Request Forgery](https://owasp.org/www-community/attacks/csrf): another website can't send a form to your application on behalf of your users, because it doesn't know the random token stored in their [[Session]].
+The `csrf` service protects forms from [Cross-Site Request Forgery](https://owasp.org/www-community/attacks/csrf): another website can't send a form to your application on behalf of your users, because it doesn't know the random token stored in their \[\[Session]].
 
 ```php
 $mf->get('/posts/new', function ($csrf) {
@@ -33,13 +33,13 @@ $mf->post('/posts', $csrf->protect($save, function () {
 $mf->post('/posts/{id:[0-9]+}', $csrf->protect($mf('auth')->protect($update)));
 ```
 
-With [[Middleware]], `$csrf->middleware()` returns a 403 response for invalid tokens:
+With \[\[Middleware]], `$csrf->middleware()` returns a 403 response for invalid tokens:
 
 ```php
 $mf->post('/posts', $mf('middleware')->wrap($save, $mf('csrf')->middleware(), $mf('auth')->middleware()));
 ```
 
-Safe methods (`GET`, `HEAD`, `OPTIONS`) and requests authenticated by a bearer token (see [[Authentication]]) aren't checked.
+Safe methods (`GET`, `HEAD`, `OPTIONS`) and requests authenticated by a bearer token (see \[\[Authentication]]) aren't checked.
 
 ## In templates
 

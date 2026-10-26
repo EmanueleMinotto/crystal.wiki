@@ -56,8 +56,8 @@ $mf->get('/', function () use ($mf) {
 });
 ```
 
-Settings aren't injected in the route callbacks (only objects are), use `use ($mf)` or the [[Configuration]] service for them.
-Built-in settings, like `json_flags` (see [[Request Response]]), are described in the pages of their services.
+Settings aren't injected in the route callbacks (only objects are), use `use ($mf)` or the \[\[Configuration]] service for them.
+Built-in settings, like `json_flags` (see \[\[Request Response]]), are described in the pages of their services.
 
 ## Factories with arguments
 
@@ -130,27 +130,27 @@ $report = $mf('container')->make(Report::class); // receives a FileCache
 
 | Service | Description |
 | --- | --- |
-| `auth` | users, login, gates and API tokens, see [[Authentication]] |
-| `cache` | cache with many drivers, see [[Cache]] |
-| `config` | configuration and `.env` files, see [[Configuration]] |
+| `auth` | users, login, gates and API tokens, see \[\[Authentication]] |
+| `cache` | cache with many drivers, see \[\[Cache]] |
+| `config` | configuration and `.env` files, see \[\[Configuration]] |
 | `container` | the container described above |
-| `cors` | CORS headers, see [[CORS]] |
-| `csrf` | CSRF tokens, see [[CSRF]] |
-| `database` | PDO helpers, see [[Database]] |
-| `errors` | error pages, see [[Errors]] |
-| `limiter` | rate limiting, see [[Rate Limiting]] |
-| `listener` | events, see [[Event Listener]] |
-| `logger` | logs, see [[Logger]] |
-| `mailer` | emails, see [[Mailer]] |
-| `middleware` | middlewares, see [[Middleware]] |
-| `migrations` | database migrations, see [[Migrations]] |
-| `paginator` | pages of database rows, see [[Pagination]] |
-| `request` | the current request, see [[Request Response]] |
-| `response` | a **new** response each time, see [[Request Response]] |
-| `router` | named routes and groups, see [[Routing]] |
-| `session` | session values, see [[Session]] |
-| `template` | PHP templates, see [[Template Engine]] |
-| `validator` | validation rules, see [[Validation]] |
+| `cors` | CORS headers, see \[\[CORS]] |
+| `csrf` | CSRF tokens, see \[\[CSRF]] |
+| `database` | PDO helpers, see \[\[Database]] |
+| `errors` | error pages, see \[\[Errors]] |
+| `limiter` | rate limiting, see \[\[Rate Limiting]] |
+| `listener` | events, see \[\[Event Listener]] |
+| `logger` | logs, see \[\[Logger]] |
+| `mailer` | emails, see \[\[Mailer]] |
+| `middleware` | middlewares, see \[\[Middleware]] |
+| `migrations` | database migrations, see \[\[Migrations]] |
+| `paginator` | pages of database rows, see \[\[Pagination]] |
+| `request` | the current request, see \[\[Request Response]] |
+| `response` | a **new** response each time, see \[\[Request Response]] |
+| `router` | named routes and groups, see \[\[Routing]] |
+| `session` | session values, see \[\[Session]] |
+| `template` | PHP templates, see \[\[Template Engine]] |
+| `validator` | validation rules, see \[\[Validation]] |
 
 Except `response`, they're created once: every call returns the same instance.
 They can be replaced like any other service:
@@ -163,7 +163,7 @@ $mf('logger'); // MyLogger instance, used by the other services too
 
 ## Details
 
--   strings that are names of functions are callable too: `$mf('format', 'date')` defines a factory invoking `date()`, use an array or an object to store them as settings
--   factories with required arguments aren't injected in the route callbacks, since they can't be invoked without arguments
+*   strings that are names of functions are callable too: `$mf('format', 'date')` defines a factory invoking `date()`, use an array or an object to store them as settings
+*   factories with required arguments aren't injected in the route callbacks, since they can't be invoked without arguments
 
 The dependency injection exists because Faryshta Mextly pointed out that crystal, at the beginning, was only a routing system: every other service is now built on top of it.

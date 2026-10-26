@@ -10,6 +10,6 @@ They use SQLite, so they run with `php -S localhost:8080 index.php` without inst
 | [Cache and entity tags](Cookbook-Caching) | caching a slow query, removing outdated values, 304 Not Modified responses |
 | [Command line script](Cookbook-CLI-Script) | arguments, exit codes, validation of a CSV file, `--dry-run` |
 
-New to crystal? Start from [[Getting Started]].
+New to crystal? Start from \[\[Getting Started]].
 
 Every recipe is tested by the continuous integration: the files of each page are extracted and the requests shown are sent to them, so the code always works with the current `crystal.php`.

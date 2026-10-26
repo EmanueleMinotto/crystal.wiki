@@ -1,11 +1,9 @@
 A JSON API to list, create, read, update and delete books, with validation, pagination, CORS and JSON errors.
 It uses SQLite, so it runs anywhere PHP has the `pdo_sqlite` extension.
 
-```
-books-api/
-├── crystal.php
-└── index.php
-```
+    books-api/
+    ├── crystal.php
+    └── index.php
 
 `index.php`:
 
@@ -84,7 +82,7 @@ $mf->delete('/books/{id:[0-9]+}', function (int $id, $response, $database, $book
 });
 ```
 
-The `books` service is a function shared by the routes, received as the `$books` parameter (see [[Dependency Injection]]).
+The `books` service is a function shared by the routes, received as the `$books` parameter (see \[\[Dependency Injection]]).
 
 ## Trying it
 
@@ -124,7 +122,7 @@ $ curl -X PATCH localhost:8080/books/1 -H 'Content-Type: application/json' -d '{
 {"id":"1","title":"Il nome della rosa","author":"Umberto Eco","year":"1981"}
 ```
 
-List the books, 10 for each page, with the `Link` header (see [[Pagination]]):
+List the books, 10 for each page, with the `Link` header (see \[\[Pagination]]):
 
 ```bash
 $ curl 'localhost:8080/books?author=Umberto%20Eco'
@@ -139,6 +137,6 @@ $ curl -X DELETE localhost:8080/books/1
 
 ## Going further
 
--   protect the routes changing the data with [API tokens](Authentication#api-tokens)
--   limit the requests of each client with the [[Rate Limiting]]
--   version the schema with [[Migrations]] instead of `CREATE TABLE IF NOT EXISTS`
+*   protect the routes changing the data with [API tokens](Authentication#api-tokens)
+*   limit the requests of each client with the \[\[Rate Limiting]]
+*   version the schema with \[\[Migrations]] instead of `CREATE TABLE IF NOT EXISTS`

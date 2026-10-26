@@ -37,12 +37,12 @@ Any array can be validated with the `validator` service:
 $data = $mf('validator')->validate(['email' => 'alice@example.com'], ['email' => ['required', 'email']]);
 ```
 
-`$request->validate()` is the same as `$mf('validator')->validate(array_replace($request->query(), $request->input()), $rules, $messages)`, but a malformed JSON body throws an exception with status code 400 (a 400 response with the [[Errors]] handling enabled) instead of being validated as an empty body.
+`$request->validate()` is the same as `$mf('validator')->validate(array_replace($request->query(), $request->input()), $rules, $messages)`, but a malformed JSON body throws an exception with status code 400 (a 400 response with the \[\[Errors]] handling enabled) instead of being validated as an empty body.
 
 ## Results
 
 `validate()` returns the fields having rules and present in the data, ignoring the other ones.
-When the data isn't valid, it throws an exception with status code 422: with the [[Errors]] handling enabled the client receives a 422 response listing the errors.
+When the data isn't valid, it throws an exception with status code 422: with the \[\[Errors]] handling enabled the client receives a 422 response listing the errors.
 
 ```json
 {"error":{"status":422,"title":"Unprocessable Content","message":"The given data is invalid.","errors":{"email":["The email field must be a valid email address."]}}}
@@ -77,7 +77,7 @@ $mf->post('/contact', function ($request, $response, $validator, $template) use 
 <?php endforeach; ?>
 ```
 
-All the errors of each field are returned, see the [contact form](Cookbook-Contact-Form) of the [[Cookbook]] for a complete example.
+All the errors of each field are returned, see the [contact form](Cookbook-Contact-Form) of the \[\[Cookbook]] for a complete example.
 
 ## Empty fields
 
@@ -91,7 +91,7 @@ So optional fields don't need other rules.
 | `required` | not missing, `null`, empty string or empty array |
 | `string`, `integer`, `numeric`, `array` | type, integers and numbers can be strings (`'42'`) |
 | `boolean` | `true`, `false`, `0`, `1`, `'0'`, `'1'`, `'true'`, `'false'` |
-| `email`, `url`, `ip` | validated with [filter_var](https://www.php.net/manual/en/function.filter-var.php) |
+| `email`, `url`, `ip` | validated with [filter\_var](https://www.php.net/manual/en/function.filter-var.php) |
 | `date`, `'date' => 'Y-m-d'` | any date accepted by `strtotime`, or a date in the given format |
 | `'min' => 3`, `'max' => 3`, `'between' => [2, 5]` | characters of strings, items of arrays, value of numbers (or of `integer`/`numeric` fields) |
 | `'in' => ['a', 'b']` | one of the values, compared as strings |
@@ -149,10 +149,10 @@ $data = $mf('request')->validate([
 ]);
 ```
 
--   errors use the path of each item: `items.1.quantity`
--   `*` on a missing array or on a value that isn't an array checks nothing, so add rules to the array itself (`'items' => ['required', 'array']`)
--   the validated data keeps the structure: `['address' => ['city' => 'Rome'], 'items' => [...]]`, with only the validated keys of nested arrays (unless the array has rules too)
--   keys containing dots are still fields: when the data has a `tags.main` key, it's validated as a single field
+*   errors use the path of each item: `items.1.quantity`
+*   `*` on a missing array or on a value that isn't an array checks nothing, so add rules to the array itself (`'items' => ['required', 'array']`)
+*   the validated data keeps the structure: `['address' => ['city' => 'Rome'], 'items' => [...]]`, with only the validated keys of nested arrays (unless the array has rules too)
+*   keys containing dots are still fields: when the data has a `tags.main` key, it's validated as a single field
 
 ## Types of the validated values
 

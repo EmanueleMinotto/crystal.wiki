@@ -1,4 +1,4 @@
-Routes connect a path to a callback. Every request is sent to `index.php` by the webserver (see [[Webserver Configuration]]), and crystal invokes the callbacks of the routes matching it.
+Routes connect a path to a callback. Every request is sent to `index.php` by the webserver (see \[\[Webserver Configuration]]), and crystal invokes the callbacks of the routes matching it.
 
 ```php
 <?php
@@ -79,7 +79,7 @@ $mf->get('/blog(?:/page/{page:[0-9]+})?', function (int $page = 1) {
 
 ## Returning a response
 
-A callback can print the page, return an array (a JSON response) or return a [[response|Request Response]]:
+A callback can print the page, return an array (a JSON response) or return a \[\[response|Request Response]]:
 
 ```php
 $mf->get('/', function () {
@@ -100,7 +100,7 @@ Other returned values, like strings, are ignored: use `echo` for them.
 ## Services as parameters
 
 Parameters without a value from the path receive the service with the same name, like `$request`, `$response` or `$database`.
-Parameters typed with a class receive an instance made by the [[Dependency Injection]] container:
+Parameters typed with a class receive an instance made by the \[\[Dependency Injection]] container:
 
 ```php
 $mf->post('/posts/{id:[0-9]+}/comments', function (int $id, $request, $database) {
@@ -126,7 +126,7 @@ $mf->get('/posts', function () use ($mf) {
 
 ## Not found pages
 
-Enable the [[Errors]] handling: requests not matching any route receive a 404 page, or a 405 page when only the method doesn't match.
+Enable the \[\[Errors]] handling: requests not matching any route receive a 404 page, or a 405 page when only the method doesn't match.
 
 ```php
 $mf('errors')->enable();
@@ -139,7 +139,7 @@ $mf->get('/', function () {
 // POST /       → 405 Method Not Allowed
 ```
 
-Custom error pages are described in [[Errors]].
+Custom error pages are described in \[\[Errors]].
 
 ## Named routes and URLs
 
@@ -155,17 +155,17 @@ $router->url('posts.show', ['id' => 42, 'page' => 2]); // "/posts/42?page=2"
 $router->has('posts.show');                            // true
 ```
 
--   the base path of the application (the directory of `index.php`) is added
--   parameters not used by the route are added to the query string
--   values are URL encoded and must match their pattern, otherwise an `InvalidArgumentException` is thrown
--   names must be unique, defining a name twice throws an `InvalidArgumentException`
+*   the base path of the application (the directory of `index.php`) is added
+*   parameters not used by the route are added to the query string
+*   values are URL encoded and must match their pattern, otherwise an `InvalidArgumentException` is thrown
+*   names must be unique, defining a name twice throws an `InvalidArgumentException`
 
 URLs can be generated for routes made of literal characters, escaped characters (like `\.`) and parameters.
 For routes using other regular expressions (like `.*`, alternatives or optional parts) `url()` throws a `LogicException`, but they can still be named.
 
 ## Groups
 
-Groups share a prefix of the path, a prefix of the names and the [[Middleware]]:
+Groups share a prefix of the path, a prefix of the names and the \[\[Middleware]]:
 
 ```php
 $mf('router')->group('/admin', function ($route) {
@@ -199,8 +199,8 @@ $mf->get('/hello(.*)', function () {
 // Hello World!
 ```
 
--   a callback returning a response (or an array) stops the next ones, see [[Request Response]]
--   [`exit()`](https://www.php.net/manual/en/function.exit.php) stops the next callbacks too
+*   a callback returning a response (or an array) stops the next ones, see \[\[Request Response]]
+*   [`exit()`](https://www.php.net/manual/en/function.exit.php) stops the next callbacks too
 
 ### Priorities
 
@@ -232,17 +232,17 @@ Values of subpatterns without a name are passed in order, as the first parameter
 
 When PHP can't convert a value to the type of the parameter:
 
--   empty values (like an optional part not matched) receive the default value of the parameter, or `null` when the parameter accepts it
--   other values (like `abc` for `int $id`) are a 404 response when the [[Errors]] handling is enabled
+*   empty values (like an optional part not matched) receive the default value of the parameter, or `null` when the parameter accepts it
+*   other values (like `abc` for `int $id`) are a 404 response when the \[\[Errors]] handling is enabled
 
 ### Injected services
 
--   only objects are injected: services, factories without arguments (like `response`, a new response each time) and objects set with `$mf('name', $object)`, settings aren't
--   values from the path are never replaced: parameters without a value and without a service receive `null` or their default value
+*   only objects are injected: services, factories without arguments (like `response`, a new response each time) and objects set with `$mf('name', $object)`, settings aren't
+*   values from the path are never replaced: parameters without a value and without a service receive `null` or their default value
 
 ### The `router:not-found` pattern
 
-Without the [[Errors]] handling, `$mf('router:not-found')` returns a regular expression matching the paths not matched by the routes defined **before** it:
+Without the \[\[Errors]] handling, `$mf('router:not-found')` returns a regular expression matching the paths not matched by the routes defined **before** it:
 
 ```php
 $mf->get('/', function () {
@@ -255,4 +255,4 @@ $mf($mf('router:not-found'), function () {
 }, '.*');
 ```
 
-With the [[Errors]] handling enabled, a route using it replaces the automatic 404 response.
+With the \[\[Errors]] handling enabled, a route using it replaces the automatic 404 response.

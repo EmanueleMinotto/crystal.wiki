@@ -1,9 +1,8 @@
-Apache
-------
+## Apache
 
 If you are using Apache, make sure `mod_rewrite` is enabled and use the following `.htaccess` file:
 
-``` apache
+```apache
 <IfModule mod_rewrite.c>
     Options -MultiViews
 
@@ -21,7 +20,7 @@ If you are using Apache, make sure `mod_rewrite` is enabled and use the followin
 
 Alternatively, if you use Apache 2.2.16 or higher, you can use the FallbackResource directive to make your .htaccess even easier:
 
-``` apache
+```apache
 FallbackResource index.php
 ```
 
@@ -29,12 +28,11 @@ FallbackResource index.php
 >
 > If your site is not at the webroot level you will have to adjust the path to point to your directory, relative from the webroot.
 
-nginx
------
+## nginx
 
 The **minimum configuration** to get your application running under Nginx is:
 
-``` nginx
+```nginx
 server {
     server_name domain.tld www.domain.tld;
     root /var/www/project/web;
@@ -73,12 +71,11 @@ server {
 }
 ```
 
-IIS
----
+## IIS
 
 If you are using the Internet Information Services from Windows, you can use this sample `web.config` file:
 
-``` xml
+```xml
 <?xml version="1.0"?>
 <configuration>
     <system.webServer>
@@ -103,12 +100,11 @@ If you are using the Internet Information Services from Windows, you can use thi
 </configuration>
 ```
 
-Lighttpd
---------
+## Lighttpd
 
 If you are using lighttpd, use this sample `simple-vhost` as a starting point:
 
-``` lighttpd
+```lighttpd
 server.document-root = "/path/to/app"
 
 url.rewrite-once = (
@@ -120,13 +116,12 @@ url.rewrite-once = (
 )
 ```
 
-PHP
----
+## PHP
 
 PHP ships with a built-in webserver for development. This server allows you to run crystal without any configuration.
 From the directory of `index.php`:
 
-``` bash
+```bash
 $ php -S localhost:8080 index.php
 ```
 
@@ -144,7 +139,7 @@ if ('cli-server' === PHP_SAPI && is_file(__DIR__.parse_url($_SERVER['REQUEST_URI
 
 With the front controller in a subdirectory, like `web/index.php`, set the document root with `-t`:
 
-``` bash
+```bash
 $ php -S localhost:8080 -t web web/index.php
 ```
 

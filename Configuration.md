@@ -38,15 +38,13 @@ $config->all();                            // every value as an array
 `loadEnv()` reads a `.env` file and exposes the variables through `getenv()`, `$_ENV` and `$_SERVER`.
 Variables already defined in the environment (e.g. by the webserver) are **not** replaced, unless the second argument is `true`.
 
-```
-# .env
-APP_ENV=dev
-APP_DEBUG=true
-export DATABASE_DSN="sqlite:${APP_ENV}.sqlite"
-GREETING='Hello ${NAME}'   # single quotes: literal value
-MOTD="first line
-second line\tand a tab"
-```
+    # .env
+    APP_ENV=dev
+    APP_DEBUG=true
+    export DATABASE_DSN="sqlite:${APP_ENV}.sqlite"
+    GREETING='Hello ${NAME}'   # single quotes: literal value
+    MOTD="first line
+    second line\tand a tab"
 
 ```php
 $config->loadEnv(__DIR__.'/.env');        // keep variables already defined
@@ -55,12 +53,12 @@ $config->loadEnv(__DIR__.'/.env', true);  // replace them
 
 Supported syntax:
 
--   blank lines and lines starting with `#` are ignored
--   an optional `export ` prefix
--   inline comments in unquoted values, when preceded by a space (`A=b#c` is `b#c`)
--   single quoted values are taken literally
--   double quoted values support `\n`, `\r`, `\t`, `\"`, `\\`, `\$` and can span multiple lines
--   `${NAME}` references are replaced in unquoted and double quoted values (undefined variables become an empty string)
+*   blank lines and lines starting with `#` are ignored
+*   an optional `export ` prefix
+*   inline comments in unquoted values, when preceded by a space (`A=b#c` is `b#c`)
+*   single quoted values are taken literally
+*   double quoted values support `\n`, `\r`, `\t`, `\"`, `\\`, `\$` and can span multiple lines
+*   `${NAME}` references are replaced in unquoted and double quoted values (undefined variables become an empty string)
 
 `env()` reads a variable converting `true`, `false`, `null` and `empty` (also wrapped in parentheses, e.g. `(true)`):
 
@@ -89,12 +87,10 @@ $mf->get('/', function ($config) {
 
 One file for the common values, and one for each environment overriding some of them:
 
-```
-config/
-├── app.php      # every environment
-├── dev.php      # APP_ENV=dev
-└── prod.php     # APP_ENV=prod
-```
+    config/
+    ├── app.php      # every environment
+    ├── dev.php      # APP_ENV=dev
+    └── prod.php     # APP_ENV=prod
 
 ```php
 $config = $mf('config');
@@ -112,4 +108,4 @@ $mf('errors')->enable((bool) $config->get('app.debug', false));
 $mf('database')::setPdo(new PDO($config->get('database.dsn'), $config->get('database.user'), $config->get('database.password')));
 ```
 
-Never publish the `.env` file: keep it outside the public directory, or deny access to it (see [[When to use crystal]] for Apache).
+Never publish the `.env` file: keep it outside the public directory, or deny access to it (see \[\[When to use crystal]] for Apache).

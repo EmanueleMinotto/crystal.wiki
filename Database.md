@@ -65,7 +65,7 @@ $database->select('posts', '*', [], 'id DESC', 10);               // LIMIT 10
 $database->select('posts', '*', [], 'id DESC', '10 OFFSET 20');   // LIMIT 10 OFFSET 20
 ```
 
-To split the rows in pages, see [[Pagination]].
+To split the rows in pages, see \[\[Pagination]].
 
 ### Conditions
 
@@ -103,7 +103,7 @@ $database->query('CREATE TABLE IF NOT EXISTS tags (id INTEGER PRIMARY KEY, name 
 ```
 
 Named parameters work too: `query('SELECT * FROM users WHERE email = :email', ['email' => $email])`.
-To version the schema changes, see [[Migrations]].
+To version the schema changes, see \[\[Migrations]].
 
 ## Transactions
 
@@ -157,5 +157,5 @@ Custom SQL (conditions, ordering, `query`) isn't changed, so use `quoteIdentifie
 
 ## Details
 
--   `setPdo()` sets the `ERRMODE_EXCEPTION` and `ATTR_STRINGIFY_FETCHES` attributes of the connection
--   the connection is shared: [[Migrations]], [[Pagination]], `useDatabase()` and `rememberWithDatabase()` of the [[Authentication]] use it too
+*   `setPdo()` sets the `ERRMODE_EXCEPTION` and `ATTR_STRINGIFY_FETCHES` attributes of the connection
+*   the connection is shared: \[\[Migrations]], \[\[Pagination]], `useDatabase()` and `rememberWithDatabase()` of the \[\[Authentication]] use it too

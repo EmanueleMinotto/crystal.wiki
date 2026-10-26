@@ -39,7 +39,7 @@ $mf->post('/users/{id}', function ($request) {
 
 ### Validating the input
 
-`validate()` returns the valid values of the query string and of the body, or stops the request with a 422 response (see [[Validation]]):
+`validate()` returns the valid values of the query string and of the body, or stops the request with a 422 response (see \[\[Validation]]):
 
 ```php
 $mf->post('/api/users', function ($request) {
@@ -54,7 +54,7 @@ $mf->post('/api/users', function ($request) {
 
 ### Attributes
 
-Attributes share values between [[Middleware]] and callbacks:
+Attributes share values between \[\[Middleware]] and callbacks:
 
 ```php
 $locale = function ($request, callable $next) {
@@ -130,7 +130,7 @@ $mf->delete('/api/users/{id}', function ($id, $response) {
 | `header($name)` / `setHeader($name, $value)` / `removeHeader($name)` / `headers()` | names are case insensitive |
 | `cookie($name, $value, $options)` / `forgetCookie($name)` / `cookies()` | options of [setcookie](https://www.php.net/manual/en/function.setcookie.php), by default `httponly`, `samesite=Lax`, `secure` on HTTPS, path `/` |
 | `body()` / `setBody($body)` / `write($content)` | |
-| `json($data, $status, $flags)` | JSON body with the `Content-Type` header, `$flags` of [json_encode](https://www.php.net/manual/en/function.json-encode.php) (the `json_flags` setting when `null`) |
+| `json($data, $status, $flags)` | JSON body with the `Content-Type` header, `$flags` of [json\_encode](https://www.php.net/manual/en/function.json-encode.php) (the `json_flags` setting when `null`) |
 | `created($data, $location)` | 201 with the `Location` header, JSON body when `$data` isn't `null` |
 | `accepted($data)` | 202, JSON body when `$data` isn't `null` |
 | `noContent()` | 204 without body |
@@ -150,12 +150,12 @@ $mf->get('/api/users', function () {
 // {"users":["Alice","Bob"]}
 ```
 
-Like the other responses, they're sent by the router and they can be changed by [[Middleware]].
+Like the other responses, they're sent by the router and they can be changed by \[\[Middleware]].
 Other values (like strings) are ignored.
 
 ### JSON flags
 
-The `json_flags` setting contains the default flags of `json_encode()` for every JSON response, error responses and [[Pagination]] included (`0` when not set):
+The `json_flags` setting contains the default flags of `json_encode()` for every JSON response, error responses and \[\[Pagination]] included (`0` when not set):
 
 ```php
 $mf('json_flags', JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -183,17 +183,17 @@ $mf->get('/api/posts/{id:[0-9]+}', function (int $id, $database, $response) {
 });
 ```
 
--   only GET and HEAD requests with a 2xx response are answered with a 304
--   `If-None-Match` lists and `*` are supported, tags are compared ignoring the `W/` prefix of weak tags (`setEtag($etag, true)`)
--   `etag()` returns the header value (with quotes), `null` when not set
+*   only GET and HEAD requests with a 2xx response are answered with a 304
+*   `If-None-Match` lists and `*` are supported, tags are compared ignoring the `W/` prefix of weak tags (`setEtag($etag, true)`)
+*   `etag()` returns the header value (with quotes), `null` when not set
 
 ## Multiple routes
 
-When more routes match, their callbacks are invoked by priority (see [[Routing]]):
+When more routes match, their callbacks are invoked by priority (see \[\[Routing]]):
 
--   the output of the callbacks is buffered until the end of the script, so a response can still set its status and headers
--   **the first returned response is sent and the next callbacks aren't invoked**
--   the output of a callback returning a response is prepended to the response body
+*   the output of the callbacks is buffered until the end of the script, so a response can still set its status and headers
+*   **the first returned response is sent and the next callbacks aren't invoked**
+*   the output of a callback returning a response is prepended to the response body
 
 ```php
 $mf->get('/hello', function () {
@@ -215,17 +215,17 @@ Since the output is buffered, streaming large responses from a route isn't suppo
 
 ## Details
 
--   any object with a `send()` method can be returned as a response
--   `$request->setBody($body)` replaces the raw body, e.g. in tests
+*   any object with a `send()` method can be returned as a response
+*   `$request->setBody($body)` replaces the raw body, e.g. in tests
 
 ### Malformed JSON
 
 When the `Content-Type` is JSON but the body can't be decoded, `isMalformedJson()` is `true` (empty bodies aren't malformed) and:
 
--   `validate()` throws an exception with status code 400
--   `input()` throws it too when the [[Errors]] handling is enabled, it returns an empty array otherwise
+*   `validate()` throws an exception with status code 400
+*   `input()` throws it too when the \[\[Errors]] handling is enabled, it returns an empty array otherwise
 
-With the [[Errors]] handling enabled, the client receives a 400 response:
+With the \[\[Errors]] handling enabled, the client receives a 400 response:
 
 ```json
 {"error":{"status":400,"title":"Bad Request","message":"Malformed JSON body: Syntax error."}}

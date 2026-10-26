@@ -47,12 +47,12 @@ $mf('mailer')->send([
 
 Supported keys:
 
-* `from`: the sender, exactly one address is required
-* `to`, `cc`, `bcc`, `reply_to`: an address (`'a@example.com'`), a list of addresses or an associative array of `address => name`, at least one recipient is required
-* `subject`: non-ASCII subjects (and names) are encoded as described in [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047)
-* `text` and/or `html`: when both are defined, a `multipart/alternative` message is sent
-* `headers`: additional headers, as `name => value`
-* `attachments`: file paths or arrays with `path` (or `content` and `name`) and an optional `type` (`application/octet-stream` by default)
+*   `from`: the sender, exactly one address is required
+*   `to`, `cc`, `bcc`, `reply_to`: an address (`'a@example.com'`), a list of addresses or an associative array of `address => name`, at least one recipient is required
+*   `subject`: non-ASCII subjects (and names) are encoded as described in [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047)
+*   `text` and/or `html`: when both are defined, a `multipart/alternative` message is sent
+*   `headers`: additional headers, as `name => value`
+*   `attachments`: file paths or arrays with `path` (or `content` and `name`) and an optional `type` (`application/octet-stream` by default)
 
 Addresses are validated with [`filter_var`](https://www.php.net/manual/en/function.filter-var.php) and line breaks in header values are rejected to prevent headers injection: in both cases an `InvalidArgumentException` is thrown.
 
@@ -78,7 +78,7 @@ $mailer->send([
 
 ### Using Templates
 
-The [[Template Engine]] can be used to render the body:
+The \[\[Template Engine]] can be used to render the body:
 
 ```php
 $mf('mailer')->send([

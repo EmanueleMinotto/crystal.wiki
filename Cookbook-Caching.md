@@ -1,10 +1,8 @@
-An API endpoint computing statistics with a slow query: the result is kept in the [[Cache]] for a minute, removed when the data changes, and clients that already have it receive a `304 Not Modified` response without body.
+An API endpoint computing statistics with a slow query: the result is kept in the \[\[Cache]] for a minute, removed when the data changes, and clients that already have it receive a `304 Not Modified` response without body.
 
-```
-stats/
-├── crystal.php
-└── index.php
-```
+    stats/
+    ├── crystal.php
+    └── index.php
 
 `index.php`:
 
@@ -76,12 +74,12 @@ After a new order the statistics change, so does the tag: the client receives th
 
 ## How it works
 
--   the query runs at most once a minute, the other requests read the result from the cache
--   `$cache->delete('stats')` removes the outdated result as soon as an order is created, so the statistics are never older than the data
--   `setEtag()` without arguments uses the hash of the body as entity tag: when the `If-None-Match` header of the request matches it, the response is sent as a 304 without body (see [[Request Response]])
--   the 304 saves bandwidth, not work: the statistics are still read, from the cache. To skip the work too, compute the tag from a cheaper value, like the time of the latest change
+*   the query runs at most once a minute, the other requests read the result from the cache
+*   `$cache->delete('stats')` removes the outdated result as soon as an order is created, so the statistics are never older than the data
+*   `setEtag()` without arguments uses the hash of the body as entity tag: when the `If-None-Match` header of the request matches it, the response is sent as a 304 without body (see \[\[Request Response]])
+*   the 304 saves bandwidth, not work: the statistics are still read, from the cache. To skip the work too, compute the tag from a cheaper value, like the time of the latest change
 
 ## Going further
 
--   use the `apcu`, `redis` or `memcached` drivers for faster caches, or a `chain` of them (see [[Cache]])
--   group the keys of a feature in a [namespace](Cache#namespaces), to clear them together
+*   use the `apcu`, `redis` or `memcached` drivers for faster caches, or a `chain` of them (see \[\[Cache]])
+*   group the keys of a feature in a [namespace](Cache#namespaces), to clear them together

@@ -1,10 +1,8 @@
 An endpoint receiving the webhooks of a payment provider: the signature of each request is verified, the events are validated, logged to a file and processed only once, even when the provider sends them again.
 
-```
-webhooks/
-├── crystal.php
-└── index.php
-```
+    webhooks/
+    ├── crystal.php
+    └── index.php
 
 `index.php`:
 
@@ -83,17 +81,15 @@ $ curl -X POST localhost:8080/webhooks/payments -H 'Content-Type: application/js
 
 The lines added to `webhooks.log`:
 
-```
-info: Event evt_1 processed: payment.succeeded of order 42
-warning: Invalid signature from 127.0.0.1
-```
+    info: Event evt_1 processed: payment.succeeded of order 42
+    warning: Invalid signature from 127.0.0.1
 
 ## How it works
 
--   `$request->body()` is the raw body, exactly as signed by the provider: the signature is compared with [`hash_equals`](https://www.php.net/manual/en/function.hash-equals.php), which takes the same time for any value
--   `abort(401)` and the validation errors are JSON responses, thanks to the `json` option of the [[Errors]] handling
--   `data.order_id` validates a nested field of the JSON body (see [[Validation]])
--   the identifiers of the processed events are stored, so the deliveries sent again are ignored but answered with a success, otherwise the provider would keep retrying
--   the `webhook_secret` setting isn't injected in the callback like the services, so it's read with `$mf()` (see [[Dependency Injection]])
+*   `$request->body()` is the raw body, exactly as signed by the provider: the signature is compared with [`hash_equals`](https://www.php.net/manual/en/function.hash-equals.php), which takes the same time for any value
+*   `abort(401)` and the validation errors are JSON responses, thanks to the `json` option of the \[\[Errors]] handling
+*   `data.order_id` validates a nested field of the JSON body (see \[\[Validation]])
+*   the identifiers of the processed events are stored, so the deliveries sent again are ignored but answered with a success, otherwise the provider would keep retrying
+*   the `webhook_secret` setting isn't injected in the callback like the services, so it's read with `$mf()` (see \[\[Dependency Injection]])
 
 Each provider has its own signature format (header name, prefix, timestamps): check its documentation and change the first lines of the route.

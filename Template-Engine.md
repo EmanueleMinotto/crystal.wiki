@@ -96,21 +96,21 @@ The output of the template is the `content` section of the layout, other section
 echo $mf('template')->render(__DIR__.'/templates/page.html.php', ['name' => 'Alice']);
 ```
 
--   the layout receives the data of the template, merged with the data passed to `$this->layout()`
--   layouts can use other layouts, building a multi-level inheritance
--   `$this->section($name, $default)` returns `$default` when the section isn't defined
--   a section defined by a template has precedence over the same section defined by its layouts
--   `content` is a reserved section name, sections not closed throw a `LogicException`
+*   the layout receives the data of the template, merged with the data passed to `$this->layout()`
+*   layouts can use other layouts, building a multi-level inheritance
+*   `$this->section($name, $default)` returns `$default` when the section isn't defined
+*   a section defined by a template has precedence over the same section defined by its layouts
+*   `content` is a reserved section name, sections not closed throw a `LogicException`
 
 ## Errors
 
--   rendering a template that doesn't exist throws an `InvalidArgumentException`
--   if a template throws an exception, its partial output is discarded and the exception is propagated
--   template data can't overwrite the engine internals (e.g. a `this` key)
+*   rendering a template that doesn't exist throws an `InvalidArgumentException`
+*   if a template throws an exception, its partial output is discarded and the exception is propagated
+*   template data can't overwrite the engine internals (e.g. a `this` key)
 
 ## Other uses
 
-The output is a string, so it can be used for anything, like the body of an email (see [[Mailer]]):
+The output is a string, so it can be used for anything, like the body of an email (see \[\[Mailer]]):
 
 ```php
 $mf('mailer')->send([

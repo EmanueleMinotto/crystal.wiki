@@ -100,4 +100,4 @@ $mf('listener')->dispatch('cache:cleared');
 
 ## Built-in events
 
-[[Authentication]] dispatches `auth:login`, `auth:logout`, `auth:failed` and `auth:lockout`.
+\[\[Authentication]] dispatches `auth:login`, `auth:logout`, `auth:failed` and `auth:lockout`.

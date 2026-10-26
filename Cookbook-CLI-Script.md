@@ -1,22 +1,18 @@
 A command line script importing users from a CSV file into the database: each row is validated, the invalid ones are reported with their line, and `--dry-run` checks the file without importing it.
-See [[CLI Usage]] for how command line scripts work.
+See \[\[CLI Usage]] for how command line scripts work.
 
-```
-my-app/
-├── bin/
-│   └── import-users.php
-├── crystal.php
-└── users.csv
-```
+    my-app/
+    ├── bin/
+    │   └── import-users.php
+    ├── crystal.php
+    └── users.csv
 
 `users.csv`:
 
-```
-name,email
-Alice,alice@example.com
-Bob,not-an-email
-Carol,carol@example.com
-```
+    name,email
+    Alice,alice@example.com
+    Bob,not-an-email
+    Carol,carol@example.com
 
 `bin/import-users.php`:
 
@@ -89,12 +85,12 @@ $ echo $?
 
 ## How it works
 
--   the arguments of the script are the parameters of the callback, with default values for the optional ones
--   the callbacks of the command line don't receive the services as parameters, so they're read with `$mf()`
--   the [[Validation]] works on any array, like the rows of the file: `check()` returns the errors instead of stopping the script
--   `exit()` sets the exit code: `0` for success, `1` for a wrong usage and `2` for invalid rows
+*   the arguments of the script are the parameters of the callback, with default values for the optional ones
+*   the callbacks of the command line don't receive the services as parameters, so they're read with `$mf()`
+*   the \[\[Validation]] works on any array, like the rows of the file: `check()` returns the errors instead of stopping the script
+*   `exit()` sets the exit code: `0` for success, `1` for a wrong usage and `2` for invalid rows
 
 ## Going further
 
--   wrap the import in a [transaction](Database#transactions), so a failure in the middle leaves the table as it was
--   share the configuration with the website through a `bootstrap.php` file, like the [website with login](Cookbook-Website-With-Login)
+*   wrap the import in a [transaction](Database#transactions), so a failure in the middle leaves the table as it was
+*   share the configuration with the website through a `bootstrap.php` file, like the [website with login](Cookbook-Website-With-Login)

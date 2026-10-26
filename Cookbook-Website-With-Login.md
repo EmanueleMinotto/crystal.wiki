@@ -1,19 +1,17 @@
-A website where users log in with email and password: a layout shared by the pages, a login form protected from [[CSRF]], a private page and the logout.
+A website where users log in with email and password: a layout shared by the pages, a login form protected from \[\[CSRF]], a private page and the logout.
 Users are created with a command line script.
 
-```
-my-site/
-├── bin/
-│   └── create-user.php
-├── templates/
-│   ├── account.html.php
-│   ├── home.html.php
-│   ├── layout.html.php
-│   └── login.html.php
-├── bootstrap.php
-├── crystal.php
-└── index.php
-```
+    my-site/
+    ├── bin/
+    │   └── create-user.php
+    ├── templates/
+    │   ├── account.html.php
+    │   ├── home.html.php
+    │   ├── layout.html.php
+    │   └── login.html.php
+    ├── bootstrap.php
+    ├── crystal.php
+    └── index.php
 
 ## Configuration
 
@@ -194,13 +192,13 @@ $mf->post('/logout', $mf('csrf')->protect(function ($auth, $response) {
 
 ## How it works
 
--   `$mf('csrf')->protect()` refuses the forms sent without the token of `$csrf->field()` with a 403 response, so other websites can't log users in or out
--   `attempt()` checks the password hash and stores the user identifier in the [[Session]], regenerating the session identifier
--   `protect()` invokes the callback only for logged in users, the other ones receive the response of the second callback: a redirect to the login page
--   the login error is stored in the session before the redirect and removed when shown, like a [flash message](Session#flash-messages)
+*   `$mf('csrf')->protect()` refuses the forms sent without the token of `$csrf->field()` with a 403 response, so other websites can't log users in or out
+*   `attempt()` checks the password hash and stores the user identifier in the \[\[Session]], regenerating the session identifier
+*   `protect()` invokes the callback only for logged in users, the other ones receive the response of the second callback: a redirect to the login page
+*   the login error is stored in the session before the redirect and removed when shown, like a [flash message](Session#flash-messages)
 
 ## Going further
 
--   limit the failed logins with the [throttling](Authentication#throttling)
--   keep the users logged in with [remember me](Authentication#remember-me)
--   allow some actions only to some users with [gates](Authentication#gates)
+*   limit the failed logins with the [throttling](Authentication#throttling)
+*   keep the users logged in with [remember me](Authentication#remember-me)
+*   allow some actions only to some users with [gates](Authentication#gates)

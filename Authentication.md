@@ -18,13 +18,13 @@ $mf->get('/account', $mf('auth')->protect(function ($auth) {
 }));
 ```
 
-The [website with login](Cookbook-Website-With-Login) of the [[Cookbook]] is a complete example, with the forms and [[CSRF]] protection.
+The [website with login](Cookbook-Website-With-Login) of the \[\[Cookbook]] is a complete example, with the forms and \[\[CSRF]] protection.
 
 ## Users
 
 ### From the database
 
-With the [[Database]] service configured, users are loaded from a table:
+With the \[\[Database]] service configured, users are loaded from a table:
 
 ```php
 $auth = $mf('auth');
@@ -86,7 +86,7 @@ $mf->post('/logout', function ($auth, $response) {
 });
 ```
 
-The session identifier (and the [[CSRF]] token) is regenerated on login and logout to prevent session fixation.
+The session identifier (and the \[\[CSRF]] token) is regenerated on login and logout to prevent session fixation.
 From the command line sessions aren't used: the user is kept in memory for the current execution.
 
 ## Protecting routes
@@ -114,7 +114,7 @@ Route parameters and injected services still work with protected routes.
 
 ### Middleware
 
-With [[Middleware]], `$auth->middleware()` returns a 401 response for guests and `$auth->middleware('post:edit')` a 403 response when the gate denies, in this case the gate receives the current user and the request:
+With \[\[Middleware]], `$auth->middleware()` returns a 401 response for guests and `$auth->middleware('post:edit')` a 403 response when the gate denies, in this case the gate receives the current user and the request:
 
 ```php
 $auth->define('post:edit', function ($user, $request) use ($mf) {
@@ -174,7 +174,7 @@ $mf->get('/teams/{team}', $auth->protect(function ($team) {
 
 ## Throttling
 
-Failed login attempts can be limited for each identifier and IP address, using the [[Cache]] service:
+Failed login attempts can be limited for each identifier and IP address, using the \[\[Cache]] service:
 
 ```php
 $mf('cache')::setDriver('filename', __DIR__.'/cache');
@@ -195,7 +195,7 @@ $mf->post('/login', function ($request, $auth) {
 ```
 
 While locked even valid credentials are refused, a successful login resets the attempts.
-To limit other requests, like the ones of an API, see [[Rate Limiting]].
+To limit other requests, like the ones of an API, see \[\[Rate Limiting]].
 
 ## Remember me
 
@@ -250,7 +250,7 @@ When a request has a bearer token, the session and the remember-me cookie aren't
 
 ## Events
 
-When the [[Event Listener]] is available, these events are dispatched:
+When the \[\[Event Listener]] is available, these events are dispatched:
 
 | Event          | Properties                                   |
 | -------------- | -------------------------------------------- |

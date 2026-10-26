@@ -1,4 +1,4 @@
-The `limiter` service limits how many times something can happen in a period, like the requests to an API, using the [[Cache]] service.
+The `limiter` service limits how many times something can happen in a period, like the requests to an API, using the \[\[Cache]] service.
 Hits are counted in fixed windows: the window starts with the first hit and when it ends the counter starts again from zero.
 
 ```php
@@ -8,7 +8,7 @@ $mf('cache')::setDriver('filename', __DIR__.'/cache');
 
 ## Limiting routes
 
-`$mf('limiter')->middleware($max, $seconds, $key)` is a [[Middleware]] allowing `$max` requests every `$seconds` (by default 60 requests per minute):
+`$mf('limiter')->middleware($max, $seconds, $key)` is a \[\[Middleware]] allowing `$max` requests every `$seconds` (by default 60 requests per minute):
 
 ```php
 $limiter = $mf('limiter');
@@ -27,10 +27,10 @@ $mf('router')->group('/api', function ($route) {
 
 Responses have the `X-RateLimit-Limit` and `X-RateLimit-Remaining` headers.
 When the limit is reached, the route isn't invoked and a 429 response is returned with the `Retry-After` header (seconds before the window ends).
-The 429 response is rendered by the [[Errors]] service, so it's JSON when the client asks for it and it can be customized with `setRenderer()`.
+The 429 response is rendered by the \[\[Errors]] service, so it's JSON when the client asks for it and it can be customized with `setRenderer()`.
 
-By default the requests are counted for each IP address (see `$request->ip()` in [[Request Response]]).
-The third argument receives the request and returns the key of the counter, e.g. to limit each user of the [[Authentication]]:
+By default the requests are counted for each IP address (see `$request->ip()` in \[\[Request Response]]).
+The third argument receives the request and returns the key of the counter, e.g. to limit each user of the \[\[Authentication]]:
 
 ```php
 $limiter->middleware(1000, 3600, function ($request) use ($mf) {
@@ -82,4 +82,4 @@ $limiter->clear($key);                 // reset the counter
 ## Limits
 
 Counters are read and written without locks: with many concurrent requests a few more hits than the limit can be allowed.
-For failed logins, use the throttling of the [[Authentication]].
+For failed logins, use the throttling of the \[\[Authentication]].

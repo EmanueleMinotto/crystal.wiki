@@ -1,5 +1,5 @@
 Middlewares run code before and after a route callback, or return a different response instead of invoking it.
-A middleware receives the [[request|Request Response]] and the next handler, and returns a response:
+A middleware receives the \[\[request|Request Response]] and the next handler, and returns a response:
 
 ```php
 $securityHeaders = function ($request, callable $next) {
@@ -30,7 +30,7 @@ $mf->get('/posts/{id:[0-9]+}', $middleware->wrap(function (int $id, $database) {
 Route parameters and injected services keep working, and route parameters are available in middlewares with `$request->param('id')`.
 Wrapped callbacks can be wrapped again.
 
-To share middlewares between routes, use a group (see [[Routing]]):
+To share middlewares between routes, use a group (see \[\[Routing]]):
 
 ```php
 $mf('router')->group('/admin', function ($route) {
@@ -103,11 +103,11 @@ $mf->post('/posts/{id:[0-9]+}', $mf('middleware')->wrap(
 ));
 ```
 
-See [[Authentication]], [[CSRF]] and [[Rate Limiting]].
+See \[\[Authentication]], \[\[CSRF]] and \[\[Rate Limiting]].
 
 ## The response of `$next()`
 
 `$next()` always returns a response: when the callback uses `echo` instead of returning a response, its output becomes the body of a response, so middlewares can change it.
 
 When the callback doesn't return a response and the middlewares return the one of `$next()`, the next matching routes are still invoked, like for callbacks without middlewares.
-When a middleware returns another response (like `$maintenance` above), it's the response of the route: the next matching routes aren't invoked (see [[Request Response]]).
+When a middleware returns another response (like `$maintenance` above), it's the response of the route: the next matching routes aren't invoked (see \[\[Request Response]]).

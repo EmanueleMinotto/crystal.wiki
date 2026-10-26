@@ -86,8 +86,8 @@ openlog('my-app', LOG_PID, LOG_USER);
 
 ## Errors
 
-With the [[Errors]] handling enabled, exceptions with a 5xx status code are logged with the `error` level.
-To use another logger, like Monolog, replace the service (see [[Dependency Injection]]):
+With the \[\[Errors]] handling enabled, exceptions with a 5xx status code are logged with the `error` level.
+To use another logger, like Monolog, replace the service (see \[\[Dependency Injection]]):
 
 ```php
 $mf('logger', $monolog);

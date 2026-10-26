@@ -1,4 +1,4 @@
-The `session` service is a small wrapper of the native [sessions](https://www.php.net/manual/en/book.session.php), used by [[Authentication]] and [[CSRF]] too.
+The `session` service is a small wrapper of the native [sessions](https://www.php.net/manual/en/book.session.php), used by \[\[Authentication]] and \[\[CSRF]] too.
 
 ```php
 $mf->get('/visits', function ($session) {
@@ -47,10 +47,10 @@ $mf->get('/settings', function ($session) {
 
 ## How the session works
 
--   the session is started only when needed, with `httponly` cookies, `samesite=Lax` (unless configured differently) and `secure` cookies on HTTPS
--   reading values of a request without the session cookie doesn't start it (the session would be empty), so pages checking only if the user is logged in don't create a session for each visitor
--   cookies are sent with the headers: the output of the routes is buffered, but don't print anything **before** the routes (see the [[F.A.Q.|F.A.Q.]])
--   from the command line sessions aren't used: values are kept in memory for the current execution
+*   the session is started only when needed, with `httponly` cookies, `samesite=Lax` (unless configured differently) and `secure` cookies on HTTPS
+*   reading values of a request without the session cookie doesn't start it (the session would be empty), so pages checking only if the user is logged in don't create a session for each visitor
+*   cookies are sent with the headers: the output of the routes is buffered, but don't print anything **before** the routes (see the \[\[F.A.Q.|F.A.Q.]])
+*   from the command line sessions aren't used: values are kept in memory for the current execution
 
 The native session settings still apply, e.g. to change the name of the cookie:
 

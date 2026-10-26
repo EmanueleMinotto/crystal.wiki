@@ -56,7 +56,7 @@ $mf(function () use ($mf) {
 ```
 
 Unlike the routes, the callbacks of the command line don't receive the services as parameters: use `use ($mf)`.
-See [[Migrations]] for a migrations command.
+See \[\[Migrations]] for a migrations command.
 
 ## Priorities
 
@@ -73,7 +73,7 @@ $mf(function () { echo 'A'; });
 
 Crystal is in command line mode when there's no requested URL (`$_SERVER['REQUEST_URI']` is empty), so:
 
--   a script is either a website or a command line script: routes like `$mf->get()` can't be defined from the command line
--   a callback without a path in `index.php` (`$mf(function () { ... })`) doesn't work in the website
+*   a script is either a website or a command line script: routes like `$mf->get()` can't be defined from the command line
+*   a callback without a path in `index.php` (`$mf(function () { ... })`) doesn't work in the website
 
 Share the configuration between them with a file required by both, like `bootstrap.php`.

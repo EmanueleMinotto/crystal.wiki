@@ -21,7 +21,7 @@ const response = await fetch('https://api.example.com/api/users');
 const data = await response.json();
 ```
 
-When the request comes from an allowed origin, the headers are sent with every response of the matching paths: responses returned by the routes, output of callbacks using `echo` and [[Errors]] responses too, so the client can read the error instead of a generic CORS failure.
+When the request comes from an allowed origin, the headers are sent with every response of the matching paths: responses returned by the routes, output of callbacks using `echo` and \[\[Errors]] responses too, so the client can read the error instead of a generic CORS failure.
 Requests from other origins receive no CORS headers and the browser blocks them.
 
 ## Options
@@ -66,7 +66,7 @@ Browsers send an `OPTIONS` request before requests that aren't "simple" (like JS
 There's no need to define `OPTIONS` routes: when CORS is enabled and some routes match the path but not the `OPTIONS` method, the router answers with a `204` response, the `Allow` header and the CORS headers.
 When CORS isn't enabled, `OPTIONS` requests are handled like any other method.
 
-Routes matching the `OPTIONS` method are invoked as usual, and when no route matches the path a 404 response is sent (see [[Errors]]).
+Routes matching the `OPTIONS` method are invoked as usual, and when no route matches the path a 404 response is sent (see \[\[Errors]]).
 
 ## Inspecting the headers
 

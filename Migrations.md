@@ -1,16 +1,14 @@
 The `migrations` service versions the changes of the database schema, so every copy of the application (your computer, the server, ...) can be updated in the same way.
-It uses the connection of the [[Database]] service.
+It uses the connection of the \[\[Database]] service.
 
 ## Migration files
 
 Each migration is a file in a directory: the file name (without `.php`) is the version, the file returns the `up` callback or an array with the `up` and `down` callbacks.
-Both callbacks receive the [[Database]] service.
+Both callbacks receive the \[\[Database]] service.
 
-```
-migrations/
-├── 20260101000000_create_posts.php
-└── 20260102000000_create_comments.php
-```
+    migrations/
+    ├── 20260101000000_create_posts.php
+    └── 20260102000000_create_comments.php
 
 `migrations/20260101000000_create_posts.php`:
 
@@ -58,7 +56,7 @@ Versions are sorted using the [natural order](https://www.php.net/manual/en/func
 
 ### From the command line
 
-A [[CLI Usage]] script applies, reverts and lists the migrations.
+A \[\[CLI Usage]] script applies, reverts and lists the migrations.
 
 `bin/migrate.php`:
 
@@ -98,7 +96,7 @@ $ php bin/migrate.php rollback
 
 ### From a protected route
 
-On hostings without a command line (see [[When to use crystal]]), use a route reserved to the administrators, and remove it afterwards:
+On hostings without a command line (see \[\[When to use crystal]]), use a route reserved to the administrators, and remove it afterwards:
 
 ```php
 $mf->get('/admin/migrate', $mf('middleware')->wrap(function ($migrations) {

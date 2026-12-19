@@ -93,3 +93,4 @@ The lines added to `webhooks.log`:
 *   the `webhook_secret` setting isn't injected in the callback like the services, so it's read with `$mf()` (see \[\[Dependency Injection]])
 
 Each provider has its own signature format (header name, prefix, timestamps): check its documentation and change the first lines of the route.
+For the providers using [Standard Webhooks](https://www.standardwebhooks.com/) (with timestamps) or an HMAC of the body in a header, the `webhook()` middleware of the `http` service does the same verification, see \[\[Middleware]].
